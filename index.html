@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFCF6">
+  <meta name="description" content="2026 北海道冬日自駕繪本行程：航班、每日時間軸、住宿與行前待辦清單。">
+  <title>北海道，冬日的小旅行｜2026.12.06–12.12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#FFFCF6;--ink:#3E3A39;--coral:#F2A497;--sun:#F6D27A;--sky:#A8D3E6;--leaf:#B9DAA5;
+      --pale-coral:#FFF0E9;--pale-sun:#FFF4D9;--pale-sky:#EAF6FB;--pale-leaf:#F0F8E9;
+      --line:3px solid var(--ink);--radius:25px;--shadow:5px 5px 0 var(--ink);--font:'Huninn','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:104px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;overflow-x:hidden}
+    a{color:inherit}button{font-family:inherit}svg{max-width:100%}
+    button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px dotted #7BAEC6;outline-offset:5px}
+    ::selection{background:var(--sun);color:var(--ink)}
+    .wrap{width:min(1140px,calc(100% - 36px));margin-inline:auto}
+    .topbar{position:fixed;inset:0 0 auto;z-index:100;background:rgba(255,252,246,.98);border-bottom:3px solid var(--ink)}
+    .top-inner{width:min(1140px,calc(100% - 28px));margin:auto;display:flex;align-items:center;gap:20px;min-height:72px}
+    .brand{display:flex;align-items:center;gap:9px;text-decoration:none;white-space:nowrap;font-weight:900;font-size:19px;letter-spacing:.02em}
+    .brand-mark{width:41px;height:41px;flex:none;background:var(--sky);border:3px solid var(--ink);border-radius:13px;display:grid;place-items:center;transform:rotate(-7deg)}
+    .brand-mark svg{width:27px;height:27px}
+    .nav{margin-left:auto;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+    .nav::-webkit-scrollbar,.days-scroll::-webkit-scrollbar{display:none}
+    .nav a{text-decoration:none;padding:8px 11px;border-radius:999px;font-weight:800;font-size:13px;transition:background .18s}
+    .nav a:hover,.nav a:focus-visible{background:var(--pale-sun)}
+    .page-start{padding-top:72px}
+    .hero{position:relative;padding:57px 0 50px;overflow:hidden}
+    .hero::before{content:"✳";position:absolute;font-size:72px;color:var(--sky);top:32px;left:3%;opacity:.55;transform:rotate(-18deg)}
+    .hero::after{content:"✦";position:absolute;font-size:54px;color:var(--coral);bottom:8px;right:2%;opacity:.65}
+    .hero-grid{display:grid;grid-template-columns:.91fr 1.09fr;gap:36px;align-items:center}
+    .stamp{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;border:3px solid var(--ink);background:var(--pale-sun);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
+    .stamp svg{width:18px;height:18px}
+    .hero h1{font-size:clamp(43px,5vw,76px);line-height:1.19;letter-spacing:.055em;margin:24px 0 13px;font-weight:900}
+    .hero h1 em{font-style:normal;position:relative;white-space:nowrap;z-index:0}
+    .hero h1 em::after{content:"";height:15px;position:absolute;left:0;right:0;bottom:4px;background:var(--sun);z-index:-1;border-radius:30px}
+    .lead{font-size:17px;max-width:440px;margin:0 0 26px;color:#5D5653;line-height:1.85}
+    .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+    .meta-pill{font-size:13px;font-weight:850;display:inline-flex;gap:6px;align-items:center;background:white;border:2px solid var(--ink);border-radius:999px;padding:6px 11px}
+    .countdown{max-width:450px;background:var(--pale-coral);border:var(--line);border-radius:24px;padding:17px 18px 19px;box-shadow:var(--shadow);position:relative}
+    .countdown:before{content:"";position:absolute;background:var(--coral);border:2px solid var(--ink);width:15px;height:15px;border-radius:50%;right:16px;top:15px}
+    .eyebrow{font-size:12px;font-weight:900;letter-spacing:.12em}
+    .countdown .eyebrow{display:block;margin-bottom:7px}
+    .count-row{display:flex;align-items:flex-end;gap:8px}
+    .count-unit{text-align:center;min-width:57px}
+    .count-unit strong{display:block;font-size:32px;line-height:1.15;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+    .count-unit small{font-size:12px;font-weight:900}
+    .count-sep{font-size:24px;font-weight:900;align-self:flex-start;line-height:35px}
+    .count-note{font-size:12px;color:#675F5B;margin:7px 0 0}
+    .hero-illustration{border:var(--line);border-radius:39px;background:#EAF6FB;overflow:hidden;box-shadow:8px 8px 0 var(--ink);position:relative;transform:rotate(1deg)}
+    .hero-illustration>svg{display:block;width:100%;height:auto}
+    .hero-label{position:absolute;right:17px;bottom:16px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:6px 13px;font-size:14px;font-weight:900;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ink)}
+    .cloud-drift{animation:drift 6s ease-in-out infinite alternate;transform-origin:center}
+    .cloud-drift.two{animation-duration:8s;animation-delay:-2s}
+    .floaty{animation:float 4s ease-in-out infinite;transform-origin:center}
+    .floaty.second{animation-delay:-1.6s}
+    .train-bob{animation:trainBob 3s ease-in-out infinite;transform-origin:center}
+    .twinkle{animation:twinkle 2.8s ease-in-out infinite;transform-origin:center}
+    .twinkle.two{animation-delay:-1.25s}
+    .slow-spin{animation:spin 18s linear infinite;transform-origin:center}
+    @keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    @keyframes trainBob{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+    @keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .mini-route{padding:25px 0 52px}
+    .route-board{background:white;border:var(--line);box-shadow:var(--shadow);border-radius:24px;padding:18px 21px 20px;overflow:hidden}
+    .route-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .route-head strong{font-size:17px}.route-head span{font-size:12px;color:#736B65}
+    .route-track{display:grid;grid-template-columns:repeat(7,minmax(80px,1fr));gap:0;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+    .route-stop{position:relative;text-align:center;padding:0 3px;min-width:80px}
+    .route-stop:before{content:"";position:absolute;left:0;right:0;top:11px;border-top:3px dashed var(--ink);opacity:.6}
+    .route-stop:first-child:before{left:50%}.route-stop:last-child:before{right:50%}
+    .route-dot{position:relative;z-index:1;width:24px;height:24px;margin:auto;border:3px solid var(--ink);border-radius:50%;background:var(--sky)}
+    .route-stop:nth-child(2n) .route-dot{background:var(--coral)}.route-stop:nth-child(3n) .route-dot{background:var(--leaf)}.route-stop:nth-child(5) .route-dot{background:var(--sun)}
+    .route-date{font-size:13px;font-weight:900;margin-top:6px}.route-place{font-size:11px;line-height:1.45;color:#675F5B}
+    .section{padding:47px 0 53px;scroll-margin-top:90px}
+    .section-head{display:flex;justify-content:space-between;gap:14px;align-items:end;margin-bottom:22px}
+    .section-head small{display:block;font-weight:900;letter-spacing:.13em;font-size:12px;margin-bottom:4px}
+    .section-title{font-size:clamp(28px,3vw,41px);font-weight:900;letter-spacing:.03em;line-height:1.25;margin:0}
+    .section-sub{font-size:13px;color:#766D68;margin:7px 0 0}
+    .sect-decoration{font-size:37px;line-height:1;transform:rotate(10deg)}
+    .soft-section{background:#F8F8EF;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+    .flight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .flight-card{background:white;border:var(--line);border-radius:25px;padding:20px;box-shadow:4px 4px 0 var(--ink);position:relative;overflow:hidden}
+    .flight-card:nth-child(2){background:var(--pale-sky)}.flight-card:nth-child(3){background:var(--pale-sun)}.flight-card:nth-child(4){background:var(--pale-leaf)}
+    .flight-card::before{content:"";position:absolute;right:-11px;top:-12px;width:53px;height:53px;border:3px solid var(--ink);border-radius:50%;background:var(--paper)}
+    .flight-card .ticket-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}
+    .ticket-date{font-size:13px;font-weight:900}
+    .flight-num{font-size:13px;border:2px solid var(--ink);padding:3px 9px;border-radius:999px;background:var(--paper);font-weight:900;position:relative;z-index:1}
+    .flight-main{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;gap:4px}
+    .airport{text-align:center}.airport strong{display:block;font-size:clamp(27px,4.2vw,40px);line-height:1.18;font-weight:900}.airport span{display:block;font-size:12px;font-weight:850;margin-top:5px}
+    .airport time{display:block;font-size:17px;margin-top:9px;font-weight:900;font-variant-numeric:tabular-nums}
+    .flight-line{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+    .flight-line:before{content:"";width:100%;border-top:3px dashed var(--ink)}
+    .flight-line svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(0deg);background:white;border:2px solid var(--ink);border-radius:50%;padding:6px;width:39px;height:39px}
+    .ticket-bottom{border-top:2px dashed #8A817C;margin-top:18px;padding-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px}
+    .ticket-bottom strong{font-weight:900}.quiet{color:#716A65}
+    details.booking{margin-top:8px;font-size:12px}
+    details.booking summary{cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+    details.booking .private-info{margin-top:7px;padding:9px 11px;background:var(--paper);border:2px dashed #8F8680;border-radius:12px}
+    .days-shell{margin-bottom:19px;position:relative}
+    .days-scroll{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px 4px 10px 2px}
+    .day-tab{cursor:pointer;min-width:104px;flex:0 0 auto;border:var(--line);border-radius:18px;background:white;color:var(--ink);padding:11px 12px 9px;text-align:center;box-shadow:3px 3px 0 var(--ink);transition:transform .18s,background .18s;line-height:1.3}
+    .day-tab:hover{transform:translateY(-3px)}.day-tab[aria-selected="true"]{background:var(--sun);transform:translateY(-3px) rotate(-1deg);box-shadow:4px 5px 0 var(--ink)}
+    .day-tab strong{display:block;font-size:19px;font-weight:900}.day-tab span{display:block;font-size:11px;font-weight:850;margin-top:5px}
+    .day-panel{border:var(--line);border-radius:30px;box-shadow:6px 6px 0 var(--ink);padding:25px;background:white;min-height:400px}
+    .day-panel.pop{animation:popIn .38s cubic-bezier(.19,1.55,.5,1)}
+    @keyframes popIn{0%{opacity:.6;transform:scale(.985) translateY(8px)}60%{transform:scale(1.012)}100%{opacity:1;transform:scale(1) translateY(0)}}
+    .day-banner{border:2px solid var(--ink);border-radius:20px;background:var(--pale-sky);padding:16px 18px;margin-bottom:27px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .day-banner[data-palette="coral"]{background:var(--pale-coral)}.day-banner[data-palette="sun"]{background:var(--pale-sun)}.day-banner[data-palette="leaf"]{background:var(--pale-leaf)}
+    .day-banner h3{font-size:22px;margin:0;font-weight:900;line-height:1.3}.day-banner p{font-size:13px;margin:5px 0 0;color:#665E5A}
+    .day-sticker{background:white;flex:none;max-width:130px;border:2px solid var(--ink);border-radius:15px;padding:5px 9px;font-size:12px;font-weight:900;text-align:center;transform:rotate(5deg)}
+    .day-sticker svg{display:block;width:36px;height:36px;margin:0 auto 2px}
+    .timeline{position:relative;margin-left:7px;padding-left:24px}
+    .timeline:before{content:"";position:absolute;left:2px;top:5px;bottom:10px;width:3px;background:var(--ink);border-radius:3px}
+    .event{position:relative;margin-bottom:17px}
+    .event:last-child{margin-bottom:0}
+    .event:before{content:"";position:absolute;left:-32px;top:20px;width:18px;height:18px;background:var(--sun);border:3px solid var(--ink);border-radius:50%;z-index:1}
+    .event.must:before{background:var(--coral);width:22px;height:22px;left:-34px;top:18px}
+    .event-card{border:2px solid var(--ink);border-radius:18px;padding:14px 16px;background:var(--paper);transition:transform .16s}
+    .event-card:hover{transform:translateX(2px)}
+    .event-top{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+    .event-time{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .mode-tag{font-size:11px;font-weight:900;border:2px solid var(--ink);border-radius:999px;padding:2px 8px;line-height:1.35;background:var(--sky)}
+    .mode-tag.drive{background:var(--leaf)}.mode-tag.air{background:var(--sky)}.mode-tag.walk{background:var(--sun)}.mode-tag.rail{background:var(--sky)}.mode-tag.hotel{background:var(--coral)}.mode-tag.meal{background:var(--sun)}.mode-tag.free{background:#ECE8E1}.mode-tag.cable{background:var(--coral)}
+    .must-tag{font-size:11px;font-weight:900;background:var(--coral);border:2px solid var(--ink);padding:2px 8px;border-radius:999px;line-height:1.35}
+    .event-title{font-size:18px;line-height:1.42;font-weight:900;margin:0 0 5px}
+    .event-note{font-size:13px;color:#5E5853;line-height:1.8;margin:0;white-space:pre-line}
+    .event-flag{margin-top:8px;display:inline-block;font-size:12px;font-weight:900;background:var(--pale-sun);border-left:4px solid var(--sun);padding:3px 8px}
+    .event-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;align-items:center}
+    .map-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;max-width:100%;padding:6px 12px;background:var(--pale-sky);border:2px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink);font-size:12px;font-weight:900;line-height:1.35;text-decoration:none;overflow-wrap:anywhere;transition:transform .15s,box-shadow .15s}.map-link:nth-of-type(4n+2){background:var(--pale-sun)}.map-link:nth-of-type(4n+3){background:var(--pale-leaf)}.map-link:nth-of-type(4n+4){background:var(--pale-coral)}.map-link:hover{transform:translateY(-2px);box-shadow:3px 4px 0 var(--ink)}.map-link:focus-visible{outline:3px solid #245f8c;outline-offset:3px}
+    .event-links details{margin:0}
+    .day-end{margin:19px 0 0 32px;font-weight:900;color:#827B74;font-size:13px}
+    .stay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .stay-card{border:var(--line);background:white;border-radius:23px;padding:17px 16px;box-shadow:4px 4px 0 var(--ink);min-width:0}
+    .stay-card:nth-child(4n+2){background:var(--pale-sky)}.stay-card:nth-child(4n+3){background:var(--pale-leaf)}.stay-card:nth-child(4n+4){background:var(--pale-coral)}
+    .stay-card:nth-child(1){background:var(--pale-sun)}
+    .stay-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .stay-icon{width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:12px;background:var(--paper);transform:rotate(-7deg)}
+    .stay-icon svg{width:29px;height:29px}.stay-date{font-size:13px;font-weight:900}
+    .stay-card h3{font-size:16px;line-height:1.4;margin:0 0 4px;font-weight:900;overflow-wrap:anywhere}
+    .stay-city{font-size:12px;font-weight:900;margin:0 0 9px;color:#766D67}
+    .stay-card p:not(.stay-city){font-size:12px;line-height:1.75;margin:0;color:#5B5551}
+    .stay-tiny{display:inline-flex;margin-top:11px;background:white;border:2px solid var(--ink);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:900}
+    .checkboard{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}
+    .check-main{border:var(--line);border-radius:28px;background:white;padding:21px;box-shadow:var(--shadow)}
+    .check-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .check-head strong{font-size:18px;font-weight:900}.progress-pct{font-size:14px;font-weight:900;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:2px 10px}
+    .progress-track{border:2px solid var(--ink);height:17px;margin:12px 0 18px;border-radius:999px;overflow:hidden;background:var(--paper)}
+    .progress-fill{height:100%;width:0%;background:var(--leaf);border-right:2px solid var(--ink);transition:width .25s}
+    .check-group-title{font-size:13px;font-weight:900;letter-spacing:.07em;margin:18px 0 9px}
+    .todo{display:flex;gap:10px;align-items:flex-start;padding:11px 3px;border-bottom:2px dashed #E0DAD0;cursor:pointer}
+    .todo:last-child{border-bottom:0}.todo input{appearance:none;flex:none;width:24px;height:24px;border:2.5px solid var(--ink);border-radius:7px;background:var(--paper);margin:0;position:relative;cursor:pointer}
+    .todo input:checked{background:var(--leaf)}
+    .todo input:checked:after{content:"";position:absolute;top:3px;left:7px;width:6px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+    .todo span{font-size:13px;font-weight:700;line-height:1.6}
+    .todo input:checked+span{text-decoration:line-through;text-decoration-thickness:2px;color:#8E8981}
+    .reset-btn{margin-top:18px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:900;cursor:pointer}
+    .reset-btn:hover{background:var(--pale-coral)}
+    .check-aside{border:var(--line);border-radius:29px;background:var(--pale-sky);padding:23px;box-shadow:var(--shadow);text-align:center}
+    .check-aside svg{width:100%;max-width:290px;height:auto;display:block;margin:0 auto}
+    .check-aside h3{font-size:21px;margin:12px 0 7px;font-weight:900}
+    .check-aside p{font-size:13px;line-height:1.8;margin:0;color:#5E5853}
+    .mini-note{margin-top:19px;background:white;border:2px solid var(--ink);border-radius:16px;text-align:left;padding:12px 13px;font-size:12px;line-height:1.7}
+    .mini-note strong{display:block;margin-bottom:3px;font-size:13px}
+    .footer{padding:45px 0 60px;text-align:center}
+    .footer-line{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:12px}
+    .footer-line span{width:44px;border-top:3px solid var(--ink)}
+    .footer h2{font-size:23px;margin:0 0 9px;font-weight:900}
+    .footer p{font-size:12px;color:#80766E;margin:0}
+    .top-btn{border:var(--line);border-radius:999px;background:var(--sun);display:inline-block;padding:8px 16px;margin-top:20px;text-decoration:none;font-size:13px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
+    @media(min-width:1100px){.day-panel{padding:29px 31px}.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:25px;align-items:start}.timeline:before{display:none}.event{margin:0 0 18px 20px}.event:before{left:-25px!important;top:18px!important}.event.must:before{left:-27px!important}.day-end{margin-left:0}}
+    @media(max-width:830px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero-text{max-width:680px}.hero-illustration{max-width:680px;width:100%;margin:auto}.hero{padding-top:44px}.stay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.checkboard{grid-template-columns:1fr}.check-aside{max-width:600px;margin:auto}}
+    @media(max-width:540px){.wrap{width:calc(100% - 30px)}.top-inner{width:calc(100% - 20px);gap:7px;min-height:65px}.page-start{padding-top:65px}.brand{font-size:14px;gap:5px}.brand-mark{width:32px;height:32px;border-radius:10px}.brand-mark svg{width:21px}.nav{gap:0}.nav a{font-size:11px;padding:6px 7px}.hero{padding:37px 0 30px}.hero h1{font-size:45px;margin:20px 0 15px}.lead{font-size:14px;margin-bottom:19px}.hero-meta{margin-bottom:19px}.countdown{padding:15px 13px}.count-unit{min-width:49px}.count-unit strong{font-size:29px}.count-sep{font-size:20px}.hero-illustration{border-radius:26px;box-shadow:5px 5px 0 var(--ink)}.hero-label{font-size:11px;bottom:9px;right:9px}.mini-route{padding:22px 0 33px}.route-board{padding:14px 12px 14px}.route-head strong{font-size:15px}.route-head span{font-size:10px}.section{padding:37px 0}.section-head{margin-bottom:18px}.section-title{font-size:28px}.flight-grid,.stay-grid{grid-template-columns:1fr}.flight-grid{gap:15px}.flight-card{padding:19px 18px}.airport strong{font-size:37px}.day-tab{min-width:93px;padding:9px 7px}.day-tab strong{font-size:18px}.day-panel{padding:15px 13px 19px;border-radius:23px;box-shadow:4px 4px 0 var(--ink)}.day-banner{padding:12px;margin-bottom:21px;gap:7px}.day-banner h3{font-size:19px}.day-banner p{font-size:12px}.day-sticker{padding:4px;font-size:10px;max-width:84px}.day-sticker svg{height:29px;width:29px}.timeline{padding-left:20px;margin-left:8px}.timeline:before{left:0}.event:before{left:-29px}.event.must:before{left:-31px}.event-card{padding:11px 12px}.event-title{font-size:16px}.event-note{font-size:12px}.event-time{font-size:13px}.day-end{margin-left:29px}.check-main{padding:17px}.check-aside{padding:17px}.footer{padding:33px 0 45px}}
+    @media print{.topbar,.days-shell,.reset-btn,.top-btn{display:none!important}body{background:white}.page-start{padding-top:0}.hero{padding-top:10px}.hero-grid{grid-template-columns:1fr 1fr}.section{page-break-inside:avoid;padding:15px 0}.flight-card,.stay-card,.day-panel,.check-main{box-shadow:none!important}.hero-illustration{box-shadow:none}.day-panel{page-break-inside:auto}.event{page-break-inside:avoid}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.day-panel.pop{animation:none!important}.day-tab:hover,.day-tab[aria-selected="true"]{transform:none}.hero-illustration{transform:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#home" aria-label="北海道日和，回到首頁">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2v28M4 9l24 14M4 23 28 9M11 7l5 5 5-5M11 25l5-5 5 5" stroke="#3E3A39" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        北海道日和
+      </a>
+      <nav class="nav" aria-label="網站主選單"><a href="#home">首頁</a><a href="#flights">航班</a><a href="#itinerary">每日行程</a><a href="#stays">住宿</a><a href="#checklist">待辦</a></nav>
+    </div>
+  </header>
+  <main class="page-start" id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <span class="stamp"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 1v18M2 5l16 10M2 15 18 5" stroke="#3E3A39" stroke-width="2.4" stroke-linecap="round"/></svg> HOKKAIDO WINTER DIARY</span>
+          <h1>冬日，<br><em>去北海道吧！</em></h1>
+          <p class="lead">追著白金青池的藍、走進小樽暖暖的街燈，<br>把洞爺湖的雪景，裝進這趟旅行的回憶裡。</p>
+          <div class="hero-meta"><span class="meta-pill">✈ 2026.12.06 — 12.12</span><span class="meta-pill">🚗 北海道自駕</span><span class="meta-pill">☃ 7 天 6 夜</span></div>
+          <div class="countdown" aria-label="出發倒數">
+            <span class="eyebrow">✳ 距離桃園出發，還有</span>
+            <div class="count-row" id="count-row" aria-live="off">
+              <div class="count-unit"><strong id="count-days">--</strong><small>天</small></div><span class="count-sep">:</span>
+              <div class="count-unit"><strong id="count-hours">--</strong><small>小時</small></div><span class="count-sep">:</span>
+              <div class="count-unit"><strong id="count-mins">--</strong><small>分鐘</small></div><span class="count-sep">:</span>
+              <div class="count-unit"><strong id="count-secs">--</strong><small>秒</small></div>
+            </div>
+            <p id="count-note" class="count-note">以台灣時間 12/6 16:50 起飛為準 ✈</p>
+          </div>
+        </div>
+        <div class="hero-illustration" role="img" aria-label="手繪風北海道冬季插圖，雪山、白金青池、聖誕樹、紅色小火車及札幌時計台">
+          <svg viewBox="0 0 670 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="670" height="600" fill="#EAF6FB"/>
+            <circle cx="542" cy="93" r="43" fill="#F6D27A" stroke="#3E3A39" stroke-width="4"/>
+            <g class="cloud-drift" fill="white" stroke="#3E3A39" stroke-width="3.7" stroke-linejoin="round"><path d="M66 118q-10-31 23-38 23-35 58-15 17-10 33 13 29 2 29 27 0 17-21 17H85q-24 0-19-4z"/></g>
+            <g class="cloud-drift two" fill="white" stroke="#3E3A39" stroke-width="3.5"><path d="M423 177q0-25 26-25 15-23 40-11 21-11 34 12 23 0 24 22 0 14-24 14h-79q-21 0-21-12z"/></g>
+            <path d="M0 329 130 187 222 294 337 133 495 318 579 236 670 313v215H0Z" fill="#CADFDD" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"/>
+            <path d="m86 233 44-46 40 47-31-12-15 17-14-17zM279 202l58-69 70 88-52-28-22 23-23-22zM553 268l26-32 31 40-30-15-13 12z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+            <path d="M0 335c69-49 133-38 198-18 76 18 151-33 220-18 113 23 185-27 252 8v293H0Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4"/>
+            <path d="M0 394q119-52 246-8 91 27 197-11 120-33 227 14v211H0Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4"/>
+            <path d="M2 451q127-26 243 16 113 47 242 1 95-27 183-9v141H0Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4"/>
+            <path d="M80 510q73-20 138 6M302 493q53 12 101-3M474 535q55-14 109-2" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+            <g class="floaty"><path d="M123 380 80 440h86z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"/><path d="M123 351 91 410h67z" fill="#95C5A2" stroke="#3E3A39" stroke-width="4"/><path d="m123 324-23 53h46z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4"/><path d="M123 431v28" stroke="#3E3A39" stroke-width="5" stroke-linecap="round"/></g>
+            <g class="floaty second"><path d="M551 368 502 434h98z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"/><path d="M551 339 513 401h76z" fill="#95C5A2" stroke="#3E3A39" stroke-width="4"/><path d="m551 306-28 57h56z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4"/><path d="M551 430v30" stroke="#3E3A39" stroke-width="5" stroke-linecap="round"/></g>
+            <g transform="translate(406 268)" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"><path d="M0 47 55 2l55 45" fill="none" stroke-width="5"/><rect x="13" y="47" width="85" height="91" rx="4" fill="#F2A497"/><rect x="29" y="62" width="53" height="45" rx="8" fill="#FFFCF6"/><circle cx="55" cy="85" r="17" fill="#F6D27A"/><path d="M55 72v13l8 7" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="44" y="115" width="22" height="23" rx="3" fill="#A8D3E6"/><path d="M5 49h99M41 26h29"/></g>
+            <g transform="translate(178 396)"><g class="train-bob" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"><rect x="0" y="0" width="183" height="82" rx="23" fill="#F2A497"/><rect x="16" y="14" width="45" height="30" rx="8" fill="#EAF6FB"/><rect x="72" y="14" width="45" height="30" rx="8" fill="#EAF6FB"/><rect x="129" y="14" width="37" height="30" rx="8" fill="#EAF6FB"/><path d="M12 57h160"/><circle cx="44" cy="82" r="12" fill="#3E3A39"/><circle cx="137" cy="82" r="12" fill="#3E3A39"/><path d="M178 63h14" stroke-linecap="round"/></g></g>
+            <path d="M173 495q91 15 184 3" stroke="#3E3A39" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <g class="twinkle" fill="white" stroke="#3E3A39" stroke-width="2.2"><path d="m257 98 7 15 16 7-16 7-7 15-7-15-16-7 16-7z"/><circle cx="390" cy="76" r="5"/></g>
+            <g class="twinkle two" fill="white" stroke="#3E3A39" stroke-width="2.2"><path d="m598 193 5 12 13 5-13 5-5 12-5-12-13-5 13-5z"/><circle cx="81" cy="286" r="6"/></g>
+            <path d="M22 563q70-25 131 2 60 19 122-1" fill="none" stroke="#3E3A39" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="hero-label">SNOW ♥ HOKKAIDO</span>
+        </div>
+      </div>
+    </section>
+    <div class="mini-route" aria-label="七天旅程路線摘要">
+      <div class="wrap route-board">
+        <div class="route-head"><strong>✦ 這次走過的地方</strong><span>從東京到北海道，再帶著回憶回家</span></div>
+        <div class="route-track">
+          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/6</div><div class="route-place">桃園・羽田</div></div>
+          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/7</div><div class="route-place">富良野・美瑛</div></div>
+          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/8</div><div class="route-place">美瑛・小樽</div></div>
+          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/9</div><div class="route-place">小樽・洞爺湖</div></div>
+          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/10</div><div class="route-place">洞爺湖・札幌</div></div>
+          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/11</div><div class="route-place">札幌・羽田</div></div>
+          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/12</div><div class="route-place">松山・回家</div></div>
+        </div>
+      </div>
+    </div>
+    <section class="section soft-section" id="flights">
+      <div class="wrap">
+        <div class="section-head"><div><small>01 / FLIGHT TICKETS</small><h2 class="section-title">✈ 四張小小登機證</h2><p class="section-sub">四段航班，一起收藏好。航班時間皆依原行程表。</p></div><span class="sect-decoration" aria-hidden="true">☁</span></div>
+        <div class="flight-grid" id="flight-grid"></div>
+      </div>
+    </section>
+    <section class="section" id="itinerary">
+      <div class="wrap">
+        <div class="section-head"><div><small>02 / DAY BY DAY</small><h2 class="section-title">☃ 每日旅遊手帳</h2><p class="section-sub">點選日期，展開當天的行程時間軸。粉色「必去」為本次優先景點。</p></div><span class="sect-decoration" aria-hidden="true">✿</span></div>
+        <div class="days-shell"><div class="days-scroll" role="tablist" aria-label="選擇行程日期" id="day-tabs"></div></div>
+        <section class="day-panel" id="day-panel" role="tabpanel" tabindex="0" aria-live="polite" aria-label="當日行程"></section>
+      </div>
+    </section>
+    <section class="section soft-section" id="stays">
+      <div class="wrap"><div class="section-head"><div><small>03 / SWEET DREAMS</small><h2 class="section-title">⌂ 今晚住哪裡？</h2><p class="section-sub">6 晚住宿一次看，路過雪夜也要睡得暖暖的。</p></div><span class="sect-decoration" aria-hidden="true">☾</span></div><div class="stay-grid" id="stay-grid"></div></div>
+    </section>
+    <section class="section" id="checklist">
+      <div class="wrap"><div class="section-head"><div><small>04 / BEFORE WE GO</small><h2 class="section-title">✓ 行前小任務</h2><p class="section-sub">勾選會自動保存在這台裝置的瀏覽器中，重新開啟也不會消失。</p></div><span class="sect-decoration" aria-hidden="true">♡</span></div>
+        <div class="checkboard">
+          <div class="check-main">
+            <div class="check-head"><strong>出發準備進度</strong><span class="progress-pct" id="progress-pct">0%</span></div>
+            <div class="progress-track" role="progressbar" aria-label="待辦清單完成進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <div id="check-items"></div>
+            <button class="reset-btn" type="button" id="reset-check">↺ 重設全部勾選</button>
+          </div>
+          <aside class="check-aside">
+            <svg viewBox="0 0 300 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="可愛的行李箱與雪人插畫">
+              <ellipse cx="147" cy="214" rx="124" ry="17" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+              <g class="floaty"><rect x="49" y="52" width="157" height="147" rx="24" fill="#F2A497" stroke="#3E3A39" stroke-width="4"/><path d="M97 53V37q0-14 16-14h33q16 0 16 14v16" fill="none" stroke="#3E3A39" stroke-width="5"/><path d="M93 63v125M165 63v125" stroke="#3E3A39" stroke-width="3" stroke-dasharray="9 8"/><rect x="95" y="95" width="67" height="59" rx="13" fill="#FFF4D9" stroke="#3E3A39" stroke-width="3"/><path d="m129 105 7 15 16 5-16 7-7 15-6-15-16-7 16-5z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5"/><circle cx="86" cy="201" r="9" fill="#3E3A39"/><circle cx="172" cy="201" r="9" fill="#3E3A39"/></g>
+              <g class="floaty second"><circle cx="233" cy="159" r="39" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4"/><circle cx="233" cy="105" r="31" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4"/><path d="M214 91q20-19 38 0" stroke="#3E3A39" stroke-width="4" fill="none"/><path d="m226 106 9 5-9 4" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/><circle cx="221" cy="102" r="3" fill="#3E3A39"/><circle cx="245" cy="102" r="3" fill="#3E3A39"/><path d="M208 135q27 17 51 0" fill="none" stroke="#F2A497" stroke-width="10"/><path d="M207 150 183 132M260 148l20-20" stroke="#3E3A39" stroke-width="4" stroke-linecap="round"/><path d="m209 160 9 13m31-13-9 13" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/></g>
+              <g class="twinkle"><path d="m44 20 5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="white" stroke="#3E3A39" stroke-width="2.3"/></g><g class="twinkle two"><path d="m251 18 4 10 11 4-11 4-4 10-4-10-11-4 11-4z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.3"/></g>
+            </svg>
+            <h3>行李準備好了嗎？</h3>
+            <p>札幌的夜景、小樽的壽司、<br>青池的冬日藍，都在等著我們！</p>
+            <div class="mini-note"><strong>✳ 冬季自駕提醒</strong>留意當日路況、道路結冰與纜車風況；雪胎、四輪驅動及 ETC 請以租車現場確認為準。</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><div class="footer-line"><span></span><span aria-hidden="true">❄ ✿ ❄</span><span></span></div><h2>北海道，下一站見 ♡</h2><p>2026.12.06 — 12.12 ｜ My little winter travel diary</p><a href="#home" class="top-btn">↑ 回到手帳封面</a></div></footer>
+<script>
+'use strict';
+const FLIGHTS = [
+  {date:'12/06 週日',no:'NH584',from:'TPE',fromName:'桃園',depart:'16:50',to:'HND',toName:'羽田',arrive:'20:40',seat:'30F、30G',info:'桃園機場接送計程車（全鋒）預約編號：D3935352；已選座位 30F、30G。抵達羽田 T2 航廈。'},
+  {date:'12/07 週一',no:'NH051',from:'HND',fromName:'羽田',depart:'07:00',to:'CTS',toName:'新千歲',arrive:'08:30',seat:'21K、21J',info:'隔天需於 05:10 左右從飯店出發；機場接駁以當日資訊為準。'},
+  {date:'12/11 週五',no:'NH082',from:'CTS',fromName:'新千歲',depart:'20:30',to:'HND',toName:'羽田',arrive:'22:10',seat:'23B、23C',info:'新千歲機場預計 17:00–19:00 報到、用餐及購物；抵達羽田當晚住宿另有安排。'},
+  {date:'12/12 週六',no:'NH851',from:'HND',fromName:'羽田',depart:'09:20',to:'TSA',toName:'松山',arrive:'12:30',seat:'33F、33G',info:'06:00 預計前往羽田機場；交通路線、退稅安排待確認。'}
+];
+const DAYS = [
+  {date:'12/6',dow:'日',place:'東京過夜',heading:'從桃園，飛向東京',sub:'先在羽田附近住一晚，明天一早飛北海道！',palette:'coral',sticker:'小小起飛日',symbol:'plane',events:[
+    {time:'16:50–20:40',name:'桃園 → 羽田機場｜NH584',mode:'飛機',note:'桃園機場接送計程車（全鋒）預約編號 D3935352，費用預估 NT$950。已選座位 30F、30G，抵達羽田 T2 航廈。'},
+    {time:'22:00',name:'入住 Keikyu EX Inn Haneda Innovation City',mode:'京急',note:'京濱急行機場線（只能搭普通急行、特急）至「天空橋站」（KK15），由 HICity 出口步行約 2 分鐘。飯店有大浴場。',map:'Keikyu EX Inn Haneda Innovation City'}
+  ]},
+  {date:'12/7',dow:'一',place:'富良野・美瑛',heading:'奔向美瑛的冬日藍',sub:'新千歲取車 → 富良野午餐 → 白鬚瀑布 → 白金青池',palette:'sky',sticker:'藍色雪景日',symbol:'snow',events:[
+    {time:'05:10–05:26',name:'退房，搭京急前往羽田機場',mode:'京急',note:'預計 05:10 離開飯店，搭乘京急電鐵首班車 05:26 列車。',flag:'早班機，請預留機場報到時間。',links:[{label:'🚃 京急電鐵時刻表',url:'https://norikae.keikyu.co.jp/transit/norikae/T5?d=2&dw=0&slCode=253-4'}]},
+    {time:'07:00–08:30',name:'羽田 → 新千歲機場｜NH051',mode:'飛機',note:'抵達北海道，開始雪國自駕旅行！'},
+    {time:'09:30',name:'ORIX 機場取車',mode:'自駕',note:'出抵達大廳後至機場櫃檯報到，確認接駁車、雪胎、四驅、ETC、導航。',private:'Tabirai 取車預約編號：101862943',flag:'確認雪胎與四輪驅動。'},
+    {time:'13:00',name:'富良野午餐',mode:'用餐',note:'依現場排隊狀況三選一：\n① 迴轉壽司 Topikaru：有停車場、有英文菜單。\n② Furanoya 湯咖哩：推薦炸豬排。\n③ 唯我獨尊咖哩：排隊名店，招牌香腸黑咖哩。',links:[{label:'🍣 Topikaru 地圖',url:'https://maps.app.goo.gl/x9T4nV9R8LUDmURi6'},{label:'🍛 Furanoya 地圖',url:'https://maps.app.goo.gl/tnTZ6kH7hrBiPj1C7'},{label:'🍛 唯我獨尊地圖',url:'https://maps.app.goo.gl/uRviQ5FNAYtjGPyFA'}]},
+    {time:'15:00',name:'白鬚瀑布',mode:'自駕',must:true,note:'雪景與藍色溪流。與雅評會合；橋面可能結冰，走路小心。',map:'白ひげの滝 北海道'},
+    {time:'16:30',name:'白金青池・冬季夜間點燈',mode:'自駕',must:true,note:'距離白鬚瀑布約 2.5 公里，開車約 5 分鐘；冬季夜間點燈 16:30 開始。',map:'白金青い池'},
+    {time:'17:30–19:00',name:'晚餐：BIEI EARTH TABLE／自行料理',mode:'用餐',note:'回美瑛市區；想吃豬肉蓋飯、漢堡，也可視狀況回住宿煮飯。',map:'BIEI EARTH TABLE'},
+    {time:'19:00',name:'Fuji 超市採買',mode:'自駕',note:'採買宵夜、飲料及隔天早餐；原表預計開車約 2 分鐘。',map:'美瑛 Fuji 超市'},
+    {time:'19:30',name:'入住美瑛 Airbnb',mode:'住宿',note:'屋外有 4 個車位、4 間房間。詳細地址與鑰匙資訊預計前一週收到。',flag:'若沒看到青池或瀑布，可評估隔天補去。'}
+  ]},
+  {date:'12/8',dow:'二',place:'美瑛・小樽',heading:'走過雪丘，遇見小樽',sub:'美瑛神社與聖誕樹 → 砂川休息站 → 天狗山 → 小樽壽司',palette:'sun',sticker:'雪丘與街燈',symbol:'tree',events:[
+    {time:'08:30',name:'早餐、整理行李',mode:'自由',note:'從 Airbnb 出發；若前一天沒去成青池／瀑布，先評估補看白天風景。'},
+    {time:'09:00–09:30',name:'美瑛神社',mode:'自駕',must:true,note:'尋找玉米造型的「富諸來し」蝦夷籤、丘守與神社建築中的心形「豬目」。',map:'美瑛神社'},
+    {time:'09:35–10:00',name:'四季之塔（可省略）',mode:'自駕',note:'欣賞美瑛丘陵，原表記錄附近有免費停車場；行程緊湊時可略過。',map:'美瑛 四季の塔'},
+    {time:'10:30–11:00',name:'美瑛聖誕樹',mode:'自駕',must:true,note:'美瑛雪丘上的經典樹景。周邊為私人農地，請勿跨入；車輛能否接近仍待確認。',flag:'提醒：可能需額外步行約 30 分鐘。',map:'美瑛 クリスマスツリーの木'},
+    {time:'11:00–13:00',name:'前往砂川 Highway Oasis',mode:'自駕',note:'規劃往旭川鷹栖 IC，接道央高速公路，至砂川休息。',map:'砂川ハイウェイオアシス館'},
+    {time:'13:00–14:00',name:'砂川 Oasis 午餐',mode:'用餐',note:'レストランおあしす：北海道在地料理、湯咖哩、豬肉定食；可順道至北菓樓買甜點。',map:'砂川ハイウェイオアシス レストランおあしす'},
+    {time:'14:00–16:00',name:'開車前往小樽',mode:'自駕',note:'中途可停野幌 PA 休息，也可逛北海道便利商店 Seicomart；蘇打午睡時段 😴💤。',links:[{label:'📍 野幌 PA 地圖',url:'https://share.google/Qy9kODaTtngA1356y'}]},
+    {time:'16:00–17:00',name:'小樽天狗山纜車（視情況）',mode:'纜車',note:'可看天狗館、天狗山神社與小樽夜景，摸天狗鼻子祈福。',flag:'遇強風可能停駛，當日查官網。',map:'小樽天狗山ロープウエイ',links:[{label:'🚡 天狗山纜車官網',url:'https://tenguyama.ckk.chuo-bus.co.jp/?utm_source=chatgpt.com'}]},
+    {time:'17:15',name:'入住 GRIDS PREMIUM HOTEL OTARU',mode:'住宿',note:'天狗山開車約 15 分鐘。停車場先到先停，無法預約；有早餐與大浴場。',map:'GRIDS PREMIUM HOTEL OTARU'},
+    {time:'19:00',name:'政壽司・小樽運河夜景',mode:'步行',must:true,note:'已於 Tabelog 訂位 12 貫「匠 -TAKUMI-」，有兒童餐。散步約 15 分鐘，順路欣賞淺草橋街園、中央橋、煤氣燈與石造倉庫。',map:'小樽 政寿司'}
+  ]},
+  {date:'12/9',dow:'三',place:'小樽・洞爺湖',heading:'小樽甜點，洞爺湖溫泉',sub:'逛堺町通、吃海鮮丼，再開往湖畔溫泉飯店',palette:'leaf',sticker:'小樽吃吃日',symbol:'fish',events:[
+    {time:'10:00',name:'飯店退房，確認行李與停車',mode:'自由',note:'飯店退房，確認行李與停車。詢問可否寄放行李、是否需要移車；附近計時停車約 300 日圓／小時。商店街 10:00 開門。'},
+    {time:'10:05–11:30',name:'堺町通散步購物',mode:'步行',must:true,note:'先到小樽運河拍照，再依序逛：\n① 北一硝子三號館（玻璃紀念品）\n② 六花亭 小樽運河店（奶油葡萄夾心）\n③ 北菓樓 小樽本館（泡芙）\n④ LeTAO 本店（雙層起司蛋糕）\n⑤ 小樽音樂盒堂 本館＋蒸汽鐘。',links:[{label:'① 北一硝子三號館',url:'https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E4%B8%80%E7%A1%9D%E5%AD%90%E4%B8%89%E5%8F%B7%E9%A4%A8&utm_source=chatgpt.com'},{label:'② 六花亭 小樽運河店',url:'https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E8%8A%B1%E4%BA%AD%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%E5%BA%97&utm_source=chatgpt.com'},{label:'③ 北菓樓 小樽本館',url:'https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E8%8F%93%E6%A5%BC%E5%B0%8F%E6%A8%BD%E6%9C%AC%E9%A4%A8&utm_source=chatgpt.com'},{label:'④ LeTAO 本店',url:'https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%BF%E3%82%AA%E6%9C%AC%E5%BA%97%E5%B0%8F%E6%A8%BD&utm_source=chatgpt.com'},{label:'⑤ 小樽音樂盒堂',url:'https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E3%82%AA%E3%83%AB%E3%82%B4%E3%83%BC%E3%83%AB%E5%A0%82%E6%9C%AC%E9%A4%A8&utm_source=chatgpt.com'}]},
+    {time:'11:30–12:30',name:'三角市場・海鮮丼',mode:'用餐',note:'可考慮滝波食堂（自選海鮮丼）、武田鮮魚店或三角亭。從飯店開車約 5–10 分鐘；滝波食堂有停車優惠。',map:'小樽三角市場',links:[{label:'🅿️ 小樽市駅横駐車場',url:'https://maps.app.goo.gl/shLhQJB8QNKtZQgG9'}]},
+    {time:'13:00–16:00',name:'自駕前往洞爺湖',mode:'自駕',note:'從小樽 IC 上高速，經札幌、苫小牧方向前往洞爺湖約 3 小時；途中可停樽前 SA。視狀況可去住吉神社。',flag:'希望 17:00 前抵達飯店。',links:[{label:'⛩️ 小樽住吉神社地圖',url:'https://goo.gl/maps/JX8DGCoNUu7sc3ey9'},{label:'🛣️ 樽前 SA（上り）地圖',url:'https://www.google.com/maps/search/?api=1&query=%E6%A8%BD%E5%89%8DSA%E4%B8%8A%E3%82%8A&utm_source=chatgpt.com'}]},
+    {time:'16:00 起',name:'入住 乃の風リゾート',mode:'住宿',must:true,note:'一泊二食自助餐、頂樓露天風呂；晚餐後可散步到洞爺湖溫泉燈光隧道。',map:'ザ レイクビュー TOYA 乃の風リゾート'}
+  ]},
+  {date:'12/10',dow:'四',place:'洞爺湖・札幌',heading:'搭纜車，看見雪國山景',sub:'洞爺湖 → 有珠山 → 札幌 → 湯咖哩與聖誕燈光',palette:'sky',sticker:'火山與溫泉',symbol:'mountain',events:[
+    {time:'08:30–10:00',name:'洞爺湖畔散步、早餐',mode:'步行',must:true,note:'沿洞爺湖環湖雕刻公園，拍攝中島與冬季湖景。',map:'洞爺湖 湖畔 雕刻公園'},
+    {time:'10:00–10:30',name:'飯店退房，前往昭和新山',mode:'自駕',note:'原表記錄公共停車場一般收費 500 日圓，實際以現場為準。'},
+    {time:'10:30–11:30',name:'有珠山纜車・昭和新山',mode:'纜車',must:true,note:'纜車約 6 分鐘，可往 Mt. USU Terrace 觀景平台欣賞雪山火山地景。',flag:'冬季營運及風況需當日確認；停駛改筒倉展望台。',map:'有珠山ロープウェイ',links:[{label:'🅿️ 昭和新山有料駐車場',url:'https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E7%8F%A0%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4%E9%A7%90%E8%BB%8A%E5%A0%B4&utm_source=chatgpt.com'},{label:'🚡 有珠山纜車營運狀況',url:'https://usuzan.hokkaido.jp/tw/?utm_source=chatgpt.com'}]},
+    {time:'11:30–12:30',name:'午餐：味の大王 總本店',mode:'用餐',note:'2025 拉麵百名店。苫小牧代表性的咖哩拉麵。',links:[{label:'🍜 味の大王 總本店地圖',url:'https://maps.app.goo.gl/7qN2MRtWozLeZehEA'}]},
+    {time:'12:30–15:30',name:'開車前往札幌｜頭大佛為選配',mode:'自駕',note:'原表路線：伊達 IC → E5 道央自動車道 → 札幌南 IC → 札幌市區。若想繞至頭大佛，需另外計算路程。',flag:'頭大佛去不去，出發前決定。',map:'真駒内滝野霊園 頭大仏殿'},
+    {time:'17:00',name:'入住 Cross Hotel Sapporo',mode:'住宿',note:'一休預訂、含早餐。ORIX 札幌站前還車最晚 19:00，應預留加油與移動時間。',map:'クロスホテル札幌'},
+    {time:'18:30',name:'しゃば蔵 湯咖哩',mode:'步行',must:true,note:'已於 Hot Pepper 訂位；札幌 North Plaza 大樓 B1，飯店步行約 6 分鐘。推薦羊肉咖哩。',private:'Hot Pepper 訂位編號：SE7014458',map:'札幌 しゃば蔵'},
+    {time:'晚上',name:'大通公園燈光・慕尼黑聖誕市集',mode:'步行',note:'散步欣賞冬季燈飾；若時間允許，買 Majisand 水果三明治。',map:'大通公園 札幌'}
+  ]},
+  {date:'12/11',dow:'五',place:'札幌・羽田',heading:'札幌最後的美食散步',sub:'拉麵、狸小路商圈，傍晚搭 JR 快速 Airport 到機場',palette:'sun',sticker:'美食購物日',symbol:'noodle',events:[
+    {time:'上午',name:'睡飽、飯店早餐與整理行李',mode:'自由',note:'札幌 Cross Hotel Sapporo 自由時間。'},
+    {time:'13:00',name:'午餐：麵屋雪風 Yukikaze',mode:'用餐',note:'原表規劃搭地鐵東豐線或南北線。\n備選：雨は、やさしく NO.2（干貝雞白湯拉麵）；NOUILLES JAPONAISE とくいち（法式風格拉麵）。',map:'札幌 麺屋雪風',links:[{label:'🍜 麵屋雪風地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E9%9B%AA%E9%A2%A8%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 雨は、やさしく NO.2 地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%9B%A8%E3%81%AF%E3%80%81%E3%82%84%E3%81%95%E3%81%97%E3%81%8F%20NO.2%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 とくいち 地圖',url:'https://www.google.com/maps/search/?api=1&query=NOUILLES%20JAPONAISE%20%E3%81%A8%E3%81%8F%E3%81%84%E3%81%A1%20%E6%9C%AD%E5%B9%8C'}]},
+    {time:'14:00–15:30',name:'狸小路商圈購物',mode:'步行',note:'狸小路商圈逛街購物：\n① あんと茶と（霜淇淋）\n② Majisand（草莓水果三明治）\n③ Kinotoya cafe（蛋糕、冰淇淋）\n④ MEGA 唐吉訶德札幌狸小路本店。',map:'狸小路商店街',links:[{label:'🍦 あんと茶と',url:'https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%82%93%E3%81%A8%E8%8C%B6%E3%81%A8%20%E6%9C%AD%E5%B9%8C'},{label:'🍓 Majisand',url:'https://www.google.com/maps/search/?api=1&query=Majisand%20%E6%9C%AD%E5%B9%8C'},{label:'🍰 Kinotoya cafe',url:'https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E3%81%AE%E3%81%A8%E3%82%84%20cafe%20%E6%9C%AD%E5%B9%8C'},{label:'🛍️ MEGA 唐吉訶德',url:'https://www.google.com/maps/search/?api=1&query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E6%9C%AD%E5%B9%8C%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97'}]},
+    {time:'17:00–19:00',name:'新千歲機場・晚餐與最後採買',mode:'JR',note:'JR 快速 Airport 前往新千歲機場，原表估車程約 30 分鐘；國內線出發航廈 D。晚餐、必買物品與退稅流程待查。',flag:'JR 車次與班機報到截止時間要再確認。',map:'新千歳空港'},
+    {time:'20:30–22:10',name:'新千歲 → 羽田｜NH082',mode:'飛機',note:'搭機回東京，抵達後前往當晚住宿。'},
+    {time:'晚上',name:'入住 Keikyu EX Inn Haneda',mode:'住宿',note:'一休預訂、含早餐。京急「天空橋站」A2 出口步行約 3 分鐘。',map:'京急EXイン羽田'}
+  ]},
+  {date:'12/12',dow:'六',place:'羽田・松山',heading:'把北海道的冬天帶回家',sub:'早起去羽田，搭 NH851 回台北松山',palette:'coral',sticker:'平安回家日',symbol:'home',events:[
+    {time:'06:00',name:'退房，前往羽田機場',mode:'京急',note:'從天空橋站搭車前往機場；原表交通路線待確認。',flag:'請預留辦理登機、安檢時間與退稅時間。'},
+    {time:'09:20–12:30',name:'羽田 → 台北松山｜NH851',mode:'飛機',must:true,note:'已選座位 33F、33G。結束這趟北海道冬日小旅行。'}
+  ]}
+];
+const STAYS = [
+  {date:'12/06',city:'東京・羽田',name:'Keikyu EX Inn Haneda Innovation City',text:'Agoda 預訂｜東京都大田區羽田 5-5-14。天空橋站 HICity 出口步行約 2 分鐘；有大浴場。',tag:'羽田轉機前一晚'},
+  {date:'12/07',city:'北海道・美瑛',name:'美瑛 Airbnb',text:'四房、戶外四個車位。詳細地址與鑰匙號碼由房東於入住前提供。',tag:'地址待確認'},
+  {date:'12/08',city:'北海道・小樽',name:'GRIDS PREMIUM HOTEL OTARU',text:'Agoda 預訂｜含早餐（原表推薦散壽司）、有大浴場。停車場先到先停。',tag:'小樽夜景散步'},
+  {date:'12/09',city:'北海道・洞爺湖',name:'乃の風リゾート',text:'一休預訂｜一泊二食自助餐，頂樓有露天風呂，可看洞爺湖夜景。',tag:'湖畔溫泉夜'},
+  {date:'12/10',city:'北海道・札幌',name:'Cross Hotel Sapporo',text:'一休預訂｜含早餐，札幌車站附近；晚上前往しゃば蔵與大通公園。',tag:'札幌市區'},
+  {date:'12/11',city:'東京・羽田',name:'Keikyu EX Inn Haneda',text:'一休預訂｜含早餐。天空橋站 A2 出口步行約 3 分鐘；隔天早班機。',tag:'回國前一晚'}
+];
+const TASKS = [
+  {title:'自駕與證件準備',items:[
+    '完成 Visit Japan Web 日本入境及海關申報',
+    '投保旅遊平安險、海外醫療及旅遊不便險',
+    '準備台灣駕照正本、日文譯本及護照',
+    '帶租車手機充電線、車用充電、手機支架設備',
+    '確認 ORIX 取還車地點，是否有接駁車到 JR 札幌站',
+    '確認行程點與點之間移動路線（避免走生活道路）',
+    '確認網路 eSIM（要可以打電話）',
+    '確認北海道冬季天氣、積雪及高速公路路況',
+    '下載北海道即時路況及天氣查詢網站'
+  ]},
+  {title:'冬季景點與行程',items:[
+    '確認第一天是否要回美瑛市區用餐還是自己煮',
+    '確認美瑛聖誕樹附近可否停車、步行動線，還是只能搭接駁巴士',
+    '確認溫泉飯店大浴場使用規定及時間'
+  ]},
+  {title:'待確認',items:[
+    '取得美瑛 Airbnb 詳細地址及鑰匙資訊',
+    '查詢 12/11 JR 快速 Airport 車次與機場報到資訊',
+    '確認 12/11 新千歲機場晚餐、伴手禮購物清單',
+    '確認羽田機場退稅流程',
+    '桃園機場回程接送計程車',
+    '確認行動電源攜帶規定'
+  ]}
+];
+const $ = (id)=>document.getElementById(id);
+const escapeHtml = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const planeSvg='<svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="m3 18 10-2 7-11q2-3 5-2t0 6l-6 10 8 4-2 4-12-3-5 5-3-1 2-8-5-2z" stroke="#3E3A39" stroke-width="2.1" fill="#F2A497" stroke-linejoin="round"/></svg>';
+const houseSvg='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 16 3l13 12v14H3z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 29V18h7v11M8 13h5" fill="#FFF4D9" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+function stickerSvg(kind){
+  if(kind==='plane')return planeSvg;
+  if(kind==='tree')return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 6 25h8l-7 9h26l-7-9h8z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.7" stroke-linejoin="round"/><path d="M20 33v5" stroke="#3E3A39" stroke-width="3"/></svg>';
+  if(kind==='fish')return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20 16 9q15-4 20 11-6 17-20 11z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><circle cx="29" cy="17" r="2" fill="#3E3A39"/><path d="M9 13V27M20 18h-5" stroke="#3E3A39" stroke-width="2.5"/></svg>';
+  if(kind==='home')return houseSvg;
+  if(kind==='noodle')return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15h30q0 19-15 19T5 15Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.7"/><path d="M10 6v9m8-9v9m8-9v9" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/><path d="M13 23h14" stroke="#3E3A39" stroke-width="2.3"/></svg>';
+  if(kind==='mountain')return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 33 17 7 28 24l5-10 6 19Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="m12 16 5-9 6 10-7-3z" fill="white" stroke="#3E3A39" stroke-width="2"/></svg>';
+  return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2v36M4 11l32 18M4 29 36 11" stroke="#3E3A39" stroke-width="3.4" stroke-linecap="round"/></svg>';
+}
+function renderFlights(){
+  $('flight-grid').innerHTML=FLIGHTS.map(f=>`<article class="flight-card"><div class="ticket-top"><span class="ticket-date">✦ ${escapeHtml(f.date)}</span><span class="flight-num">ANA ${escapeHtml(f.no)}</span></div><div class="flight-main"><div class="airport"><strong>${escapeHtml(f.from)}</strong><span>${escapeHtml(f.fromName)}</span><time>${escapeHtml(f.depart)}</time></div><div class="flight-line">${planeSvg}</div><div class="airport"><strong>${escapeHtml(f.to)}</strong><span>${escapeHtml(f.toName)}</span><time>${escapeHtml(f.arrive)}</time></div></div><div class="ticket-bottom"><span><strong>航班：</strong>${escapeHtml(f.no)}</span><span><strong>座位：</strong>${escapeHtml(f.seat)}</span></div><details class="booking"><summary>查看訂位／備註資訊</summary><div class="private-info">${escapeHtml(f.info)}</div></details></article>`).join('');
+}
+const MODE_CLASS={'自駕':'drive','飛機':'air','步行':'walk','京急':'rail','JR':'rail','纜車':'cable','住宿':'hotel','用餐':'meal','自由':'free'};
+function renderEvent(e){
+  const note=escapeHtml(e.note);
+  const map=e.map&&!(e.links&&e.links.length)?`<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(e.map)}" target="_blank" rel="noopener noreferrer" aria-label="在 Google 地圖搜尋 ${escapeHtml(e.name)}">↗ 在地圖搜尋</a>`:'';
+  const extra=(e.links||[]).map(l=>`<a class="map-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`).join('');
+  const detail=e.private?`<details class="booking"><summary>查看預約資訊</summary><div class="private-info">${escapeHtml(e.private)}</div></details>`:'';
+  return `<article class="event ${e.must?'must':''}"><div class="event-card"><div class="event-top"><time class="event-time">${escapeHtml(e.time)}</time><span class="mode-tag ${MODE_CLASS[e.mode]||'free'}">${escapeHtml(e.mode)}</span>${e.must?'<span class="must-tag">★ 必去</span>':''}</div><h4 class="event-title">${escapeHtml(e.name)}</h4>${note?`<p class="event-note">${note}</p>`:''}${e.flag?`<span class="event-flag">⚑ ${escapeHtml(e.flag)}</span>`:''}${map||extra||detail?`<div class="event-links">${map}${extra}${detail}</div>`:''}</div></article>`;
+}
+let activeDay=0;
+function renderDay(index,animate=true){
+  activeDay=(index+DAYS.length)%DAYS.length;
+  const day=DAYS[activeDay];
+  document.querySelectorAll('.day-tab').forEach((el,i)=>{el.setAttribute('aria-selected',String(i===activeDay));el.tabIndex=i===activeDay?0:-1;});
+  $('day-panel').innerHTML=`<div class="day-banner" data-palette="${day.palette}"><div><h3>12/${day.date.slice(3)}（${day.dow}）｜${escapeHtml(day.heading)}</h3><p>${escapeHtml(day.sub)}</p></div><div class="day-sticker">${stickerSvg(day.symbol)}${escapeHtml(day.sticker)}</div></div><div class="timeline">${day.events.map(renderEvent).join('')}</div><p class="day-end">✳ 今天也要留下好回憶 ♡</p>`;
+  $('day-panel').classList.remove('pop');
+  if(animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){void $('day-panel').offsetWidth;$('day-panel').classList.add('pop');}
+  if(history.replaceState){history.replaceState(null,'','#day-'+day.date.replace('/','-'));}
+}
+function renderTabs(){
+  $('day-tabs').innerHTML=DAYS.map((d,i)=>`<button class="day-tab" id="tab-${i}" role="tab" aria-controls="day-panel" aria-selected="${i===activeDay?'true':'false'}" tabindex="${i===activeDay?'0':'-1'}" type="button" data-day="${i}"><strong>${escapeHtml(d.date)}</strong><span>週${escapeHtml(d.dow)} · ${escapeHtml(d.place)}</span></button>`).join('');
+  $('day-tabs').addEventListener('click',e=>{const tab=e.target.closest('[data-day]');if(!tab)return;renderDay(Number(tab.dataset.day));tab.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest',inline:'center'});});
+  $('day-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let idx=activeDay;if(e.key==='ArrowLeft')idx--;if(e.key==='ArrowRight')idx++;if(e.key==='Home')idx=0;if(e.key==='End')idx=DAYS.length-1;renderDay(idx);$('tab-'+activeDay).focus();});
+}
+function renderStays(){
+  $('stay-grid').innerHTML=STAYS.map(s=>`<article class="stay-card"><div class="stay-top"><span class="stay-icon">${houseSvg}</span><span class="stay-date">${escapeHtml(s.date)} 入住</span></div><p class="stay-city">${escapeHtml(s.city)}</p><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.text)}</p><span class="stay-tiny">${escapeHtml(s.tag)}</span></article>`).join('');
+}
+// 使用待辦文字當作儲存鍵，避免增減項目造成舊勾選錯位。
+const storeKey='hokkaido_2026_winter_todo_v2';
+const legacyKey='hokkaido_2026_winter_todo_v1';
+const oldTasks=[
+  ['準備台灣駕照正本、日文譯本及護照','向 ORIX 確認取車／還車地點、機場接駁時間','確認雪胎、四輪驅動、ETC 及導航配置','確認 12/10 ORIX 札幌站前最晚 19:00 還車安排'],
+  ['確認白金青池 12/7 點燈開始時間','確認天狗山纜車冬季營運及風況','確認有珠山纜車冬季營運及票務','確認美瑛聖誕樹附近可否停車、步行動線','決定 12/10 是否繞去頭大佛'],
+  ['確認各家餐廳與冬季景點實際營業時間','取得美瑛 Airbnb 詳細地址及鑰匙資訊','詢問小樽飯店退房後行李寄放與停車方式','查詢 12/11 JR 快速 Airport 車次與機場報到資訊','確認 12/11 新千歲機場晚餐、伴手禮及退稅安排','確認 12/12 天空橋往羽田的早晨交通及退稅流程']
+];
+function getSaved(){
+  try{
+    const v2=localStorage.getItem(storeKey);
+    if(v2!==null)return JSON.parse(v2)||{};
+    const v1=JSON.parse(localStorage.getItem(legacyKey)||'{}');
+    const migrated={};
+    oldTasks.forEach((group,gi)=>group.forEach((label,ti)=>{if(v1[`${gi}-${ti}`])migrated[label]=true;}));
+    return migrated;
+  }catch(e){return {}}
+}
+let checked=getSaved();
+const listItems=TASKS.flatMap(g=>g.items);
+function renderTasks(){
+  $('check-items').innerHTML=TASKS.map(g=>`<section class="check-group"><h3 class="check-group-title">✦ ${escapeHtml(g.title)}</h3>${g.items.map(t=>`<label class="todo"><input type="checkbox" data-key="${escapeHtml(t)}" ${checked[t]?'checked':''}><span>${escapeHtml(t)}</span></label>`).join('')}</section>`).join('');
+  $('check-items').addEventListener('change',e=>{const cb=e.target.closest('input[data-key]');if(!cb)return;checked[cb.dataset.key]=cb.checked;try{localStorage.setItem(storeKey,JSON.stringify(checked))}catch(err){}updateProgress();});
+  $('reset-check').addEventListener('click',()=>{if(!confirm('要清除所有已勾選的行前待辦嗎？'))return;checked={};try{localStorage.setItem(storeKey,'{}')}catch(err){}document.querySelectorAll('#check-items input').forEach(i=>i.checked=false);updateProgress();});
+  updateProgress();
+}
+function updateProgress(){
+  const total=listItems.length;const done=listItems.filter(t=>checked[t]).length;const pct=Math.round((done/total)*100);
+  $('progress-pct').textContent=`${pct}%`;$('progress-fill').style.width=pct+'%';$('progress-track').setAttribute('aria-valuenow',String(pct));$('progress-track').setAttribute('aria-valuetext',`已完成 ${done} 項，共 ${total} 項`);
+}
+const START=new Date('2026-12-06T16:50:00+08:00').getTime();
+const END=new Date('2026-12-12T12:30:00+08:00').getTime();
+function updateCountdown(){
+  const now=Date.now();let remaining=Math.max(0,START-now);let n=Math.floor(remaining/1000);
+  const days=Math.floor(n/86400);n%=86400;const hours=Math.floor(n/3600);n%=3600;const mins=Math.floor(n/60);const secs=n%60;
+  $('count-days').textContent=String(days).padStart(2,'0');$('count-hours').textContent=String(hours).padStart(2,'0');$('count-mins').textContent=String(mins).padStart(2,'0');$('count-secs').textContent=String(secs).padStart(2,'0');
+  if(now>=START && now<=END){$('count-note').textContent='✈ 旅程進行中！每天都有新的冬日風景。';}
+  else if(now>END){$('count-note').textContent='♡ 旅程已結束，回憶會一直留在這裡。';}
+}
+renderFlights();renderTabs();renderStays();renderTasks();
+const fragment=decodeURIComponent(location.hash.slice(1));
+const found=DAYS.findIndex(d=>'day-'+d.date.replace('/','-')===fragment);
+renderDay(found>=0?found:0,false);
+updateCountdown();setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
