@@ -141,6 +141,12 @@
     .day-end{margin:19px 0 0 32px;font-weight:900;color:#827B74;font-size:13px}
     .stay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     .stay-card{border:var(--line);background:white;border-radius:23px;padding:17px 16px;box-shadow:4px 4px 0 var(--ink);min-width:0}
+
+    .stay-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px;align-items:stretch}
+    .stay-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:0;padding:8px 12px;border:2px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink);font-size:12px;font-weight:900;line-height:1.45;text-decoration:none;color:var(--ink);text-align:center;overflow-wrap:anywhere;transition:transform .15s,box-shadow .15s}
+    .stay-map{background:#E6F5FB}.stay-site{background:#FFF4D9}
+    .stay-btn:hover{transform:translateY(-2px);box-shadow:3px 4px 0 var(--ink)}.stay-btn:focus-visible{outline:3px solid #245f8c;outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){.stay-btn{transition:none}.stay-btn:hover{transform:none}}
     .stay-card:nth-child(4n+2){background:var(--pale-sky)}.stay-card:nth-child(4n+3){background:var(--pale-leaf)}.stay-card:nth-child(4n+4){background:var(--pale-coral)}
     .stay-card:nth-child(1){background:var(--pale-sun)}
     .stay-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -348,7 +354,7 @@ const DAYS = [
   ]},
   {date:'12/11',dow:'五',place:'札幌・羽田',heading:'札幌最後的美食散步',sub:'拉麵、狸小路商圈，傍晚搭 JR 快速 Airport 到機場',palette:'sun',sticker:'美食購物日',symbol:'noodle',events:[
     {time:'上午',name:'睡飽、飯店早餐與整理行李',mode:'自由',note:'札幌 Cross Hotel Sapporo 自由時間。'},
-    {time:'13:00',name:'午餐：麵屋雪風 Yukikaze',mode:'用餐',note:'原表規劃搭地鐵東豐線或南北線。\n備選：雨は、やさしく NO.2（干貝雞白湯拉麵）；NOUILLES JAPONAISE とくいち（法式風格拉麵）。',map:'札幌 麺屋雪風',links:[{label:'🍜 麵屋雪風地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E9%9B%AA%E9%A2%A8%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 雨は、やさしく NO.2 地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%9B%A8%E3%81%AF%E3%80%81%E3%82%84%E3%81%95%E3%81%97%E3%81%8F%20NO.2%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 とくいち 地圖',url:'https://www.google.com/maps/search/?api=1&query=NOUILLES%20JAPONAISE%20%E3%81%A8%E3%81%8F%E3%81%84%E3%81%A1%20%E6%9C%AD%E5%B9%8C'}]},
+    {time:'13:00',name:'午餐：麵屋雪風 Yukikaze',mode:'用餐',note:'原表規劃搭地鐵東豐線或南北線。\n備選：雨は、やさしく NO.2（干貝雞白湯拉麵）；NOUILLES JAPONAISE とくいち（法式風格拉麵）；麺や椒（擔擔麵）。',map:'札幌 麺屋雪風',links:[{label:'🍜 麵屋雪風地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E9%9B%AA%E9%A2%A8%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 雨は、やさしく NO.2 地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%9B%A8%E3%81%AF%E3%80%81%E3%82%84%E3%81%95%E3%81%97%E3%81%8F%20NO.2%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 とくいち 地圖',url:'https://www.google.com/maps/search/?api=1&query=NOUILLES%20JAPONAISE%20%E3%81%A8%E3%81%8F%E3%81%84%E3%81%A1%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 麺や椒（擔擔麵）地圖',url:'https://maps.app.goo.gl/smMUN31yPKHqzKvCA'}]},
     {time:'14:00–15:30',name:'狸小路商圈購物',mode:'步行',note:'狸小路商圈逛街購物：\n① あんと茶と（霜淇淋）\n② Majisand（草莓水果三明治）\n③ Kinotoya cafe（蛋糕、冰淇淋）\n④ MEGA 唐吉訶德札幌狸小路本店。',map:'狸小路商店街',links:[{label:'🍦 あんと茶と',url:'https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%82%93%E3%81%A8%E8%8C%B6%E3%81%A8%20%E6%9C%AD%E5%B9%8C'},{label:'🍓 Majisand',url:'https://www.google.com/maps/search/?api=1&query=Majisand%20%E6%9C%AD%E5%B9%8C'},{label:'🍰 Kinotoya cafe',url:'https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E3%81%AE%E3%81%A8%E3%82%84%20cafe%20%E6%9C%AD%E5%B9%8C'},{label:'🛍️ MEGA 唐吉訶德',url:'https://www.google.com/maps/search/?api=1&query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E6%9C%AD%E5%B9%8C%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97'}]},
     {time:'17:00–19:00',name:'新千歲機場・晚餐與最後採買',mode:'JR',note:'JR 快速 Airport 前往新千歲機場，原表估車程約 30 分鐘；國內線出發航廈 D。晚餐、必買物品與退稅流程待查。',flag:'JR 車次與班機報到截止時間要再確認。',map:'新千歳空港'},
     {time:'20:30–22:10',name:'新千歲 → 羽田｜NH082',mode:'飛機',note:'搭機回東京，抵達後前往當晚住宿。'},
@@ -359,13 +365,13 @@ const DAYS = [
     {time:'09:20–12:30',name:'羽田 → 台北松山｜NH851',mode:'飛機',must:true,note:'已選座位 33F、33G。結束這趟北海道冬日小旅行。'}
   ]}
 ];
-const STAYS = [
-  {date:'12/06',city:'東京・羽田',name:'Keikyu EX Inn Haneda Innovation City',text:'Agoda 預訂｜東京都大田區羽田 5-5-14。天空橋站 HICity 出口步行約 2 分鐘；有大浴場。',tag:'羽田轉機前一晚'},
-  {date:'12/07',city:'北海道・美瑛',name:'美瑛 Airbnb',text:'四房、戶外四個車位。詳細地址與鑰匙號碼由房東於入住前提供。',tag:'地址待確認'},
-  {date:'12/08',city:'北海道・小樽',name:'GRIDS PREMIUM HOTEL OTARU',text:'Agoda 預訂｜含早餐（原表推薦散壽司）、有大浴場。停車場先到先停。',tag:'小樽夜景散步'},
-  {date:'12/09',city:'北海道・洞爺湖',name:'乃の風リゾート',text:'一休預訂｜一泊二食自助餐，頂樓有露天風呂，可看洞爺湖夜景。',tag:'湖畔溫泉夜'},
-  {date:'12/10',city:'北海道・札幌',name:'Cross Hotel Sapporo',text:'一休預訂｜含早餐，札幌車站附近；晚上前往しゃば蔵與大通公園。',tag:'札幌市區'},
-  {date:'12/11',city:'東京・羽田',name:'Keikyu EX Inn Haneda',text:'一休預訂｜含早餐。天空橋站 A2 出口步行約 3 分鐘；隔天早班機。',tag:'回國前一晚'}
+const STAYS=[
+  {date:'12/06',city:'東京・羽田',name:'Keikyu EX Inn Haneda Innovation City',text:'Agoda 預訂｜東京都大田區羽田空港 1-1-4，Haneda Innovation City Zone J 2 樓。天空橋站 HICity 出口步行約 2 分鐘；有大浴場。',tag:'羽田轉機前一晚',mapQuery:'Keikyu EX Inn Haneda Innovation City Tokyo',website:'https://www.keikyu-exinn.co.jp/en/hotel/innovation-city/',websiteLabel:'飯店官網'},
+  {date:'12/07',city:'北海道・美瑛',name:'美瑛 Airbnb',text:'四房、戶外四個車位。詳細地址與鑰匙號碼由房東於入住前提供。',tag:'地址待確認',mapQuery:'美瑛町 北海道',mapLabel:'美瑛地區地圖（非房源位置）',website:'https://www.airbnb.com.tw/rooms/1143092323769210293?src_section=BOOKING_EMAIL_HERO_IMAGE&c=.pi80.pkYm9va2luZy9ndWVzdC9SZXNlcnZhdGlvbkNvbmZpcm1hdGlvblRlbXBsYXRl&euid=357338ac-8d92-9934-fa70-e423351be35f&source_impression_id=p3_1793808698_P3uRyHHVprp8LXkW&scroll_to_review=1761940200028821756&review_page_entrypoint=show_more',websiteLabel:'Airbnb 房源頁面'},
+  {date:'12/08',city:'北海道・小樽',name:'GRIDS PREMIUM HOTEL OTARU',text:'Agoda 預訂｜含早餐（原表推薦散壽司）、有大浴場。停車場先到先停。',tag:'小樽夜景散步',mapQuery:'GRIDS PREMIUM HOTEL OTARU',website:'https://gridshotel.com/otaru/tw/',websiteLabel:'飯店官網'},
+  {date:'12/09',city:'北海道・洞爺湖',name:'乃の風リゾート',text:'一休預訂｜一泊二食自助餐，頂樓有露天風呂，可看洞爺湖夜景。',tag:'湖畔溫泉夜',mapQuery:'THE LAKE VIEW TOYA 乃の風リゾート',website:'https://en.nonokaze-resort.com/',websiteLabel:'飯店官網'},
+  {date:'12/10',city:'北海道・札幌',name:'Cross Hotel Sapporo',text:'一休預訂｜含早餐，札幌車站附近；晚上前往しゃば蔵與大通公園。',tag:'札幌市區',mapQuery:'Cross Hotel Sapporo',website:'https://cross-sapporo.orixhotelsandresorts.com/',websiteLabel:'飯店官網'},
+  {date:'12/11',city:'東京・羽田',name:'Keikyu EX Inn Haneda',text:'一休預訂｜含早餐。天空橋站 A2 出口步行約 3 分鐘；隔天早班機。',tag:'回國前一晚',mapQuery:'Keikyu EX Inn Haneda 5-5-14',website:'https://www.keikyu-exinn.co.jp/hotel/haneda/',websiteLabel:'飯店官網'}
 ];
 const TASKS = [
   {title:'自駕與證件準備',items:[
@@ -433,7 +439,7 @@ function renderTabs(){
   $('day-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let idx=activeDay;if(e.key==='ArrowLeft')idx--;if(e.key==='ArrowRight')idx++;if(e.key==='Home')idx=0;if(e.key==='End')idx=DAYS.length-1;renderDay(idx);$('tab-'+activeDay).focus();});
 }
 function renderStays(){
-  $('stay-grid').innerHTML=STAYS.map(s=>`<article class="stay-card"><div class="stay-top"><span class="stay-icon">${houseSvg}</span><span class="stay-date">${escapeHtml(s.date)} 入住</span></div><p class="stay-city">${escapeHtml(s.city)}</p><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.text)}</p><span class="stay-tiny">${escapeHtml(s.tag)}</span></article>`).join('');
+  $('stay-grid').innerHTML=STAYS.map(s=>`<article class="stay-card"><div class="stay-top"><span class="stay-icon">${houseSvg}</span><span class="stay-date">${escapeHtml(s.date)} 入住</span></div><p class="stay-city">${escapeHtml(s.city)}</p><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.text)}</p><span class="stay-tiny">${escapeHtml(s.tag)}</span><div class="stay-links"><a class="stay-btn stay-map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.mapQuery)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.name)} ${escapeHtml(s.mapLabel||'Google 地圖')}">📍 ${escapeHtml(s.mapLabel||'Google 地圖')} ↗</a><a class="stay-btn stay-site" href="${escapeHtml(s.website)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.name)} ${escapeHtml(s.websiteLabel)}">⌂ ${escapeHtml(s.websiteLabel)} ↗</a></div></article>`).join('');
 }
 // 使用待辦文字當作儲存鍵，避免增減項目造成舊勾選錯位。
 const storeKey='hokkaido_2026_winter_todo_v2';
