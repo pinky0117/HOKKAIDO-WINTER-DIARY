@@ -209,7 +209,7 @@
           <p class="lead">追著白金青池的藍、走進小樽暖暖的街燈，<br>把洞爺湖的雪景，裝進這趟旅行的回憶裡。</p>
           <div class="hero-meta"><span class="meta-pill">✈ 2026.12.06 — 12.12</span><span class="meta-pill">🚗 北海道自駕</span><span class="meta-pill">☃ 7 天 6 夜</span></div>
           <div class="countdown" aria-label="出發倒數">
-            <span class="eyebrow">✳ 距離桃園出發，還有</span>
+            <span class="eyebrow">✳ 距離松山出發，還有</span>
             <div class="count-row" id="count-row" aria-live="off">
               <div class="count-unit"><strong id="count-days">--</strong><small>天</small></div><span class="count-sep">:</span>
               <div class="count-unit"><strong id="count-hours">--</strong><small>小時</small></div><span class="count-sep">:</span>
@@ -248,7 +248,7 @@
       <div class="wrap route-board">
         <div class="route-head"><strong>✦ 這次走過的地方</strong><span>從東京到北海道，再帶著回憶回家</span></div>
         <div class="route-track">
-          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/6</div><div class="route-place">桃園・羽田</div></div>
+          <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/6</div><div class="route-place">松山・羽田</div></div>
           <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/7</div><div class="route-place">富良野・美瑛</div></div>
           <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/8</div><div class="route-place">美瑛・小樽</div></div>
           <div class="route-stop"><div class="route-dot"></div><div class="route-date">12/9</div><div class="route-place">小樽・洞爺湖</div></div>
@@ -302,26 +302,26 @@
 <script>
 'use strict';
 const FLIGHTS = [
-  {date:'12/06 週日',no:'NH584',from:'TPE',fromName:'桃園',depart:'16:50',to:'HND',toName:'羽田',arrive:'20:40',seat:'30F、30G',info:'桃園機場接送計程車（全鋒）預約編號：D3935352；已選座位 30F、30G。抵達羽田 T2 航廈。'},
+  {date:'12/06 週日',no:'NH854',from:'TSA',fromName:'松山',depart:'16:50',to:'HND',toName:'羽田',arrive:'20:40',seat:'30F、30G',info:'松山機場接送計程車（全鋒）預約編號：D3935352；已選座位 30F、30G。抵達羽田 T2 航廈。'},
   {date:'12/07 週一',no:'NH051',from:'HND',fromName:'羽田',depart:'07:00',to:'CTS',toName:'新千歲',arrive:'08:30',seat:'21K、21J',info:'隔天需於 05:10 左右從飯店出發；機場接駁以當日資訊為準。'},
   {date:'12/11 週五',no:'NH082',from:'CTS',fromName:'新千歲',depart:'20:30',to:'HND',toName:'羽田',arrive:'22:10',seat:'23B、23C',info:'新千歲機場預計 17:00–19:00 報到、用餐及購物；抵達羽田當晚住宿另有安排。'},
-  {date:'12/12 週六',no:'NH851',from:'HND',fromName:'羽田',depart:'09:20',to:'TSA',toName:'松山',arrive:'12:30',seat:'33F、33G',info:'06:00 預計前往羽田機場；交通路線、退稅安排待確認。'}
+  {date:'12/12 週六',no:'NH851',from:'HND',fromName:'羽田',depart:'09:20',to:'TSA',toName:'松山',arrive:'12:30',seat:'33F、33G',info:'06:00 預計前往羽田機場；交通路線、退稅安排待確認。抵達松山後機場接送預約編號：D3972218。'}
 ];
 const DAYS = [
-  {date:'12/6',dow:'日',place:'東京過夜',heading:'從桃園，飛向東京',sub:'先在羽田附近住一晚，明天一早飛北海道！',palette:'coral',sticker:'小小起飛日',symbol:'plane',events:[
-    {time:'16:50–20:40',name:'桃園 → 羽田機場｜NH584',mode:'飛機',note:'桃園機場接送計程車（全鋒）預約編號 D3935352，費用預估 NT$950。已選座位 30F、30G，抵達羽田 T2 航廈。'},
+  {date:'12/6',dow:'日',place:'東京過夜',heading:'從松山，飛向東京',sub:'先在羽田附近住一晚，明天一早飛北海道！',palette:'coral',sticker:'小小起飛日',symbol:'plane',events:[
+    {time:'16:50–20:40',name:'松山 → 羽田機場｜NH854',mode:'飛機',note:'松山機場接送計程車（全鋒）預約編號 D3935352，費用預估 NT$950。已選座位 30F、30G，抵達羽田 T2 航廈。'},
     {time:'22:00',name:'入住 Keikyu EX Inn Haneda Innovation City',mode:'京急',note:'京濱急行機場線（只能搭普通急行、特急）至「天空橋站」（KK15），由 HICity 出口步行約 2 分鐘。飯店有大浴場。',map:'Keikyu EX Inn Haneda Innovation City'}
   ]},
   {date:'12/7',dow:'一',place:'富良野・美瑛',heading:'奔向美瑛的冬日藍',sub:'新千歲取車 → 富良野午餐 → 白鬚瀑布 → 白金青池',palette:'sky',sticker:'藍色雪景日',symbol:'snow',events:[
     {time:'05:10–05:26',name:'退房，搭京急前往羽田機場',mode:'京急',note:'預計 05:10 離開飯店，搭乘京急電鐵首班車 05:26 列車。',flag:'早班機，請預留機場報到時間。',links:[{label:'🚃 京急電鐵時刻表',url:'https://norikae.keikyu.co.jp/transit/norikae/T5?d=2&dw=0&slCode=253-4'}]},
     {time:'07:00–08:30',name:'羽田 → 新千歲機場｜NH051',mode:'飛機',note:'抵達北海道，開始雪國自駕旅行！'},
-    {time:'09:30',name:'ORIX 機場取車',mode:'自駕',note:'出抵達大廳後至機場櫃檯報到，確認接駁車、雪胎、四驅、ETC、導航。',private:'Tabirai 取車預約編號：101862943',flag:'確認雪胎與四輪驅動。'},
-    {time:'13:00',name:'富良野午餐',mode:'用餐',note:'依現場排隊狀況三選一：\n① 迴轉壽司 Topikaru：有停車場、有英文菜單。\n② Furanoya 湯咖哩：推薦炸豬排。\n③ 唯我獨尊咖哩：排隊名店，招牌香腸黑咖哩。',links:[{label:'🍣 Topikaru 地圖',url:'https://maps.app.goo.gl/x9T4nV9R8LUDmURi6'},{label:'🍛 Furanoya 地圖',url:'https://maps.app.goo.gl/tnTZ6kH7hrBiPj1C7'},{label:'🍛 唯我獨尊地圖',url:'https://maps.app.goo.gl/uRviQ5FNAYtjGPyFA'}]},
-    {time:'15:00',name:'白鬚瀑布',mode:'自駕',must:true,note:'雪景與藍色溪流。與雅評會合；橋面可能結冰，走路小心。',map:'白ひげの滝 北海道'},
+    {time:'09:30',name:'ORIX 機場取車',mode:'自駕',note:'從抵達大廳至機場櫃檯報到，確認接駁車、雪胎、四驅、ETC、導航。',private:'Tabirai 取車預約編號：101862943',flag:'確認雪胎與四輪驅動。'},
+    {time:'13:00',name:'富良野午餐・與雅評會合',mode:'用餐',note:'到富良野與雅評會合，依現場排隊狀況三選一：\n① 迴轉壽司 Topikaru：有停車場、有英文菜單。\n② Furanoya 湯咖哩：推薦炸豬排。\n③ 唯我獨尊咖哩：排隊名店，招牌香腸黑咖哩。',links:[{label:'🍣 Topikaru 地圖',url:'https://maps.app.goo.gl/x9T4nV9R8LUDmURi6'},{label:'🍛 Furanoya 地圖',url:'https://maps.app.goo.gl/tnTZ6kH7hrBiPj1C7'},{label:'🍛 唯我獨尊地圖',url:'https://maps.app.goo.gl/uRviQ5FNAYtjGPyFA'}]},
+    {time:'15:00',name:'白鬚瀑布',mode:'自駕',must:true,note:'雪景與藍色溪流；橋面可能結冰，走路小心。',map:'白ひげの滝 北海道'},
     {time:'16:30',name:'白金青池・冬季夜間點燈',mode:'自駕',must:true,note:'距離白鬚瀑布約 2.5 公里，開車約 5 分鐘；冬季夜間點燈 16:30 開始。',map:'白金青い池'},
-    {time:'17:30–19:00',name:'晚餐：BIEI EARTH TABLE／自行料理',mode:'用餐',note:'回美瑛市區；想吃豬肉蓋飯、漢堡，也可視狀況回住宿煮飯。',map:'BIEI EARTH TABLE'},
+    {time:'17:30–19:00',name:'晚餐：自行料理',mode:'用餐',note:'已決定在 Airbnb 自行料理；可先採買食材。備選餐廳 BIEI EARTH TABLE，推薦豬肉蓋飯、漢堡。',map:'BIEI EARTH TABLE'},
     {time:'19:00',name:'Fuji 超市採買',mode:'自駕',note:'採買宵夜、飲料及隔天早餐；原表預計開車約 2 分鐘。',map:'美瑛 Fuji 超市'},
-    {time:'19:30',name:'入住美瑛 Airbnb',mode:'住宿',note:'屋外有 4 個車位、4 間房間。詳細地址與鑰匙資訊預計前一週收到。',flag:'若沒看到青池或瀑布，可評估隔天補去。'}
+    {time:'19:30',name:'入住美瑛 Airbnb',mode:'住宿',note:'屋外有 4 個車位、4 間房間。從有「客用住房」招牌的路進入。',private:'入住密碼：112277',links:[{label:'📍 美瑛 Airbnb 精確位置',url:'https://maps.app.goo.gl/5dJX2hkVMQc5Qcmx9'}],flag:'若沒看到青池或瀑布，可評估隔天補去。'}
   ]},
   {date:'12/8',dow:'二',place:'美瑛・小樽',heading:'走過雪丘，遇見小樽',sub:'美瑛神社與聖誕樹 → 砂川休息站 → 天狗山 → 小樽壽司',palette:'sun',sticker:'雪丘與街燈',symbol:'tree',events:[
     {time:'08:30',name:'早餐、整理行李',mode:'自由',note:'從 Airbnb 出發；若前一天沒去成青池／瀑布，先評估補看白天風景。'},
@@ -330,14 +330,14 @@ const DAYS = [
     {time:'10:30–11:00',name:'美瑛聖誕樹',mode:'自駕',must:true,note:'美瑛雪丘上的經典樹景。周邊為私人農地，請勿跨入；車輛能否接近仍待確認。',flag:'提醒：可能需額外步行約 30 分鐘。',map:'美瑛 クリスマスツリーの木'},
     {time:'11:00–13:00',name:'前往砂川 Highway Oasis',mode:'自駕',note:'規劃往旭川鷹栖 IC，接道央高速公路，至砂川休息。',map:'砂川ハイウェイオアシス館'},
     {time:'13:00–14:00',name:'砂川 Oasis 午餐',mode:'用餐',note:'レストランおあしす：北海道在地料理、湯咖哩、豬肉定食；可順道至北菓樓買甜點。',map:'砂川ハイウェイオアシス レストランおあしす'},
-    {time:'14:00–16:00',name:'開車前往小樽',mode:'自駕',note:'中途可停野幌 PA 休息，也可逛北海道便利商店 Seicomart；蘇打午睡時段 😴💤。',links:[{label:'📍 野幌 PA 地圖',url:'https://share.google/Qy9kODaTtngA1356y'}]},
+    {time:'14:00–16:00',name:'開車前往小樽',mode:'自駕',note:'中途可停野幌 PA 休息，推薦起司特大飯糰；也可逛北海道便利商店 Seicomart。蘇打午睡時段 😴💤。',links:[{label:'📍 野幌 PA 地圖',url:'https://share.google/Qy9kODaTtngA1356y'}]},
     {time:'16:00–17:00',name:'小樽天狗山纜車（視情況）',mode:'纜車',note:'可看天狗館、天狗山神社與小樽夜景，摸天狗鼻子祈福。',flag:'遇強風可能停駛，當日查官網。',map:'小樽天狗山ロープウエイ',links:[{label:'🚡 天狗山纜車官網',url:'https://tenguyama.ckk.chuo-bus.co.jp/?utm_source=chatgpt.com'}]},
-    {time:'17:15',name:'入住 GRIDS PREMIUM HOTEL OTARU',mode:'住宿',note:'天狗山開車約 15 分鐘。停車場先到先停，無法預約；有早餐與大浴場。',map:'GRIDS PREMIUM HOTEL OTARU'},
-    {time:'19:00',name:'政壽司・小樽運河夜景',mode:'步行',must:true,note:'已於 Tabelog 訂位 12 貫「匠 -TAKUMI-」，有兒童餐。散步約 15 分鐘，順路欣賞淺草橋街園、中央橋、煤氣燈與石造倉庫。',map:'小樽 政寿司'}
+    {time:'17:15',name:'入住 GRIDS PREMIUM HOTEL OTARU',mode:'住宿',note:'天狗山開車約 15 分鐘。停車場就在飯店旁邊的露天停車格，先到先停、無法預約；有早餐與大浴場。',map:'GRIDS PREMIUM HOTEL OTARU'},
+    {time:'19:00',name:'政壽司・小樽運河夜景',mode:'步行',must:true,note:'已於 Tabelog 訂位 12 貫「匠 -TAKUMI-」，有兒童餐。散步約 15 分鐘，順路欣賞淺草橋街園、中央橋、煤氣燈與石造倉庫。',links:[{label:'🍣 政壽司 Google 地圖',url:'https://maps.app.goo.gl/yeATEabnSy3KizKk7'}]}
   ]},
   {date:'12/9',dow:'三',place:'小樽・洞爺湖',heading:'小樽甜點，洞爺湖溫泉',sub:'逛堺町通、吃海鮮丼，再開往湖畔溫泉飯店',palette:'leaf',sticker:'小樽吃吃日',symbol:'fish',events:[
     {time:'10:00',name:'飯店退房，確認行李與停車',mode:'自由',note:'飯店退房，確認行李與停車。詢問可否寄放行李、是否需要移車；附近計時停車約 300 日圓／小時。商店街 10:00 開門。'},
-    {time:'10:05–11:30',name:'堺町通散步購物',mode:'步行',must:true,note:'先到小樽運河拍照，再依序逛：\n① 北一硝子三號館（玻璃紀念品）\n② 六花亭 小樽運河店（奶油葡萄夾心）\n③ 北菓樓 小樽本館（泡芙）\n④ LeTAO 本店（雙層起司蛋糕）\n⑤ 小樽音樂盒堂 本館＋蒸汽鐘。',links:[{label:'① 北一硝子三號館',url:'https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E4%B8%80%E7%A1%9D%E5%AD%90%E4%B8%89%E5%8F%B7%E9%A4%A8&utm_source=chatgpt.com'},{label:'② 六花亭 小樽運河店',url:'https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E8%8A%B1%E4%BA%AD%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%E5%BA%97&utm_source=chatgpt.com'},{label:'③ 北菓樓 小樽本館',url:'https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E8%8F%93%E6%A5%BC%E5%B0%8F%E6%A8%BD%E6%9C%AC%E9%A4%A8&utm_source=chatgpt.com'},{label:'④ LeTAO 本店',url:'https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%BF%E3%82%AA%E6%9C%AC%E5%BA%97%E5%B0%8F%E6%A8%BD&utm_source=chatgpt.com'},{label:'⑤ 小樽音樂盒堂',url:'https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E6%A8%BD%E3%82%AA%E3%83%AB%E3%82%B4%E3%83%BC%E3%83%AB%E5%A0%82%E6%9C%AC%E9%A4%A8&utm_source=chatgpt.com'}]},
+    {time:'10:05–11:30',name:'堺町通散步購物',mode:'步行',must:true,note:'先到小樽運河拍照，再依序逛：\n① 北一硝子三號館（玻璃紀念品）\n② 六花亭 小樽運河店（奶油葡萄夾心）\n③ 北菓樓 小樽本館（泡芙）\n④ LeTAO 本店（雙層起司蛋糕）\n⑤ 小樽音樂盒堂 本館＋蒸汽鐘。',links:[{label:'① 北一硝子三號館',url:'https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E4%B8%80%E7%A1%9D%E5%AD%90%E4%B8%89%E5%8F%B7%E9%A4%A8&utm_source=chatgpt.com'},{label:'② 六花亭 小樽運河店',url:'https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E8%8A%B1%E4%BA%AD%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3%E5%BA%97&utm_source=chatgpt.com'},{label:'③ 北菓樓 小樽本館',url:'https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E8%8F%93%E6%A5%BC%E5%B0%8F%E6%A8%BD%E6%9C%AC%E9%A4%A8&utm_source=chatgpt.com'},{label:'④ LeTAO 本店',url:'https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%BF%E3%82%AA%E6%9C%AC%E5%BA%97%E5%B0%8F%E6%A8%BD&utm_source=chatgpt.com'},{label:'⑤ 小樽音樂盒堂',url:'https://maps.app.goo.gl/PZ3LQH4VhYsjgR156'}]},
     {time:'11:30–12:30',name:'三角市場・海鮮丼',mode:'用餐',note:'可考慮滝波食堂（自選海鮮丼）、武田鮮魚店或三角亭。從飯店開車約 5–10 分鐘；滝波食堂有停車優惠。',map:'小樽三角市場',links:[{label:'🅿️ 小樽市駅横駐車場',url:'https://maps.app.goo.gl/shLhQJB8QNKtZQgG9'}]},
     {time:'13:00–16:00',name:'自駕前往洞爺湖',mode:'自駕',note:'從小樽 IC 上高速，經札幌、苫小牧方向前往洞爺湖約 3 小時；途中可停樽前 SA。視狀況可去住吉神社。',flag:'希望 17:00 前抵達飯店。',links:[{label:'⛩️ 小樽住吉神社地圖',url:'https://goo.gl/maps/JX8DGCoNUu7sc3ey9'},{label:'🛣️ 樽前 SA（上り）地圖',url:'https://www.google.com/maps/search/?api=1&query=%E6%A8%BD%E5%89%8DSA%E4%B8%8A%E3%82%8A&utm_source=chatgpt.com'}]},
     {time:'16:00 起',name:'入住 乃の風リゾート',mode:'住宿',must:true,note:'一泊二食自助餐、頂樓露天風呂；晚餐後可散步到洞爺湖溫泉燈光隧道。',map:'ザ レイクビュー TOYA 乃の風リゾート'}
@@ -346,32 +346,32 @@ const DAYS = [
     {time:'08:30–10:00',name:'洞爺湖畔散步、早餐',mode:'步行',must:true,note:'沿洞爺湖環湖雕刻公園，拍攝中島與冬季湖景。',map:'洞爺湖 湖畔 雕刻公園'},
     {time:'10:00–10:30',name:'飯店退房，前往昭和新山',mode:'自駕',note:'原表記錄公共停車場一般收費 500 日圓，實際以現場為準。'},
     {time:'10:30–11:30',name:'有珠山纜車・昭和新山',mode:'纜車',must:true,note:'纜車約 6 分鐘，可往 Mt. USU Terrace 觀景平台欣賞雪山火山地景。',flag:'冬季營運及風況需當日確認；停駛改筒倉展望台。',map:'有珠山ロープウェイ',links:[{label:'🅿️ 昭和新山有料駐車場',url:'https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E7%8F%A0%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4%E9%A7%90%E8%BB%8A%E5%A0%B4&utm_source=chatgpt.com'},{label:'🚡 有珠山纜車營運狀況',url:'https://usuzan.hokkaido.jp/tw/?utm_source=chatgpt.com'}]},
-    {time:'11:30–12:30',name:'午餐：味の大王 總本店',mode:'用餐',note:'2025 拉麵百名店。苫小牧代表性的咖哩拉麵。',links:[{label:'🍜 味の大王 總本店地圖',url:'https://maps.app.goo.gl/7qN2MRtWozLeZehEA'}]},
-    {time:'12:30–15:30',name:'開車前往札幌｜頭大佛為選配',mode:'自駕',note:'原表路線：伊達 IC → E5 道央自動車道 → 札幌南 IC → 札幌市區。若想繞至頭大佛，需另外計算路程。',flag:'頭大佛去不去，出發前決定。',map:'真駒内滝野霊園 頭大仏殿'},
-    {time:'17:00',name:'入住 Cross Hotel Sapporo',mode:'住宿',note:'一休預訂、含早餐。ORIX 札幌站前還車最晚 19:00，應預留加油與移動時間。',map:'クロスホテル札幌'},
+    {time:'11:30–12:30',name:'午餐：味の大王 總本店',mode:'用餐',note:'2025 拉麵百名店。苫小牧代表性的咖哩拉麵。備選：喜樂。',links:[{label:'🍜 味の大王 總本店地圖',url:'https://maps.app.goo.gl/7qN2MRtWozLeZehEA'},{label:'🍜 喜樂（備選）地圖',url:'https://maps.app.goo.gl/CeoRZMmuUvvQUmMq9'}]},
+    {time:'12:30–15:30',name:'開車前往札幌｜頭大佛為選配',mode:'自駕',note:'原表路線：伊達 IC → E5 道央自動車道 → 札幌南 IC → 札幌市區。若想繞至頭大佛，需另外計算路程。',flag:'頭大佛去不去，出發前決定。',links:[{label:'📍 頭大佛 Google 地圖',url:'https://maps.app.goo.gl/s1WJ6v3BNHUtRtK19'}]},
+    {time:'17:00',name:'入住 Cross Hotel Sapporo',mode:'住宿',note:'一休預訂、含早餐。ORIX 札幌站前還車最晚 19:00，應預留加油與移動時間。',links:[{label:'🏨 Cross Hotel Sapporo 地圖',url:'https://www.google.com/maps/search/?api=1&query=Cross%20Hotel%20Sapporo'},{label:'🚗 ORIX 札幌站前還車地圖',url:'https://share.google/hKT92CO4Za0gZcRta'}]},
     {time:'18:30',name:'しゃば蔵 湯咖哩',mode:'步行',must:true,note:'已於 Hot Pepper 訂位；札幌 North Plaza 大樓 B1，飯店步行約 6 分鐘。推薦羊肉咖哩。',private:'Hot Pepper 訂位編號：SE7014458',map:'札幌 しゃば蔵'},
     {time:'晚上',name:'大通公園燈光・慕尼黑聖誕市集',mode:'步行',note:'散步欣賞冬季燈飾；若時間允許，買 Majisand 水果三明治。',map:'大通公園 札幌'}
   ]},
   {date:'12/11',dow:'五',place:'札幌・羽田',heading:'札幌最後的美食散步',sub:'拉麵、狸小路商圈，傍晚搭 JR 快速 Airport 到機場',palette:'sun',sticker:'美食購物日',symbol:'noodle',events:[
     {time:'上午',name:'睡飽、飯店早餐與整理行李',mode:'自由',note:'札幌 Cross Hotel Sapporo 自由時間。'},
-    {time:'13:00',name:'午餐：麵屋雪風 Yukikaze',mode:'用餐',note:'原表規劃搭地鐵東豐線或南北線。\n備選：雨は、やさしく NO.2（干貝雞白湯拉麵）；NOUILLES JAPONAISE とくいち（法式風格拉麵）；麺や椒（擔擔麵）。',map:'札幌 麺屋雪風',links:[{label:'🍜 麵屋雪風地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E9%9B%AA%E9%A2%A8%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 雨は、やさしく NO.2 地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%9B%A8%E3%81%AF%E3%80%81%E3%82%84%E3%81%95%E3%81%97%E3%81%8F%20NO.2%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 とくいち 地圖',url:'https://www.google.com/maps/search/?api=1&query=NOUILLES%20JAPONAISE%20%E3%81%A8%E3%81%8F%E3%81%84%E3%81%A1%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 麺や椒（擔擔麵）地圖',url:'https://maps.app.goo.gl/smMUN31yPKHqzKvCA'}]},
+    {time:'13:00',name:'午餐：麵屋雪風 Yukikaze',mode:'用餐',note:'原表規劃搭地鐵東豐線或南北線。\n備選：悠、葉隱（雞肉叉燒）、麺や椒（擔擔麵）。',links:[{label:'🍜 麵屋雪風地圖',url:'https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E9%9B%AA%E9%A2%A8%20%E6%9C%AD%E5%B9%8C'},{label:'🍜 悠 地圖',url:'https://maps.app.goo.gl/QyffnMW4obWE2T8z5'},{label:'🍜 葉隱 地圖',url:'https://maps.app.goo.gl/tcW3CpGHw29yJYPc9'},{label:'🍜 麺や椒 地圖',url:'https://maps.app.goo.gl/smMUN31yPKHqzKvCA'}]},
     {time:'14:00–15:30',name:'狸小路商圈購物',mode:'步行',note:'狸小路商圈逛街購物：\n① あんと茶と（霜淇淋）\n② Majisand（草莓水果三明治）\n③ Kinotoya cafe（蛋糕、冰淇淋）\n④ MEGA 唐吉訶德札幌狸小路本店。',map:'狸小路商店街',links:[{label:'🍦 あんと茶と',url:'https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%82%93%E3%81%A8%E8%8C%B6%E3%81%A8%20%E6%9C%AD%E5%B9%8C'},{label:'🍓 Majisand',url:'https://www.google.com/maps/search/?api=1&query=Majisand%20%E6%9C%AD%E5%B9%8C'},{label:'🍰 Kinotoya cafe',url:'https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E3%81%AE%E3%81%A8%E3%82%84%20cafe%20%E6%9C%AD%E5%B9%8C'},{label:'🛍️ MEGA 唐吉訶德',url:'https://www.google.com/maps/search/?api=1&query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E6%9C%AD%E5%B9%8C%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97'}]},
-    {time:'17:00–19:00',name:'新千歲機場・晚餐與最後採買',mode:'JR',note:'JR 快速 Airport 前往新千歲機場，原表估車程約 30 分鐘；國內線出發航廈 D。晚餐、必買物品與退稅流程待查。',flag:'JR 車次與班機報到截止時間要再確認。',map:'新千歳空港'},
+    {time:'17:00–19:00',name:'新千歲機場・晚餐與最後採買',mode:'JR',note:'JR 快速 Airport 前往新千歲機場，原表估車程約 30 分鐘；國內線出發航廈 D。晚餐、必買物品與退稅流程待查。',flag:'JR 車次與班機報到截止時間要再確認。',map:'新千歳空港',links:[{label:'🚆 JR 快速 Airport 時刻表',url:'https://jrhokkaidonorikae.com/ekihatsu/ekihatsu.php?node=%E6%9C%AD%E5%B9%8C&linename=%EF%BC%AA%EF%BC%B2%E5%8D%83%E6%AD%B3%E7%B7%9A&directionname=%E5%8D%83%E6%AD%B3%E3%83%BB%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF&next_node_id=4213&directionname2='}]},
     {time:'20:30–22:10',name:'新千歲 → 羽田｜NH082',mode:'飛機',note:'搭機回東京，抵達後前往當晚住宿。'},
-    {time:'晚上',name:'入住 Keikyu EX Inn Haneda',mode:'住宿',note:'一休預訂、含早餐。京急「天空橋站」A2 出口步行約 3 分鐘。',map:'京急EXイン羽田'}
+    {time:'晚上',name:'入住 Keikyu EX Inn Haneda',mode:'住宿',note:'一休預訂、含早餐。京急「天空橋站」A2 出口步行約 3 分鐘。',links:[{label:'📍 京急 EX Inn Haneda 地圖',url:'https://maps.app.goo.gl/ehWskFNGYKgkQUcR9'}]}
   ]},
   {date:'12/12',dow:'六',place:'羽田・松山',heading:'把北海道的冬天帶回家',sub:'早起去羽田，搭 NH851 回台北松山',palette:'coral',sticker:'平安回家日',symbol:'home',events:[
     {time:'06:00',name:'退房，前往羽田機場',mode:'京急',note:'從天空橋站搭車前往機場；原表交通路線待確認。',flag:'請預留辦理登機、安檢時間與退稅時間。'},
-    {time:'09:20–12:30',name:'羽田 → 台北松山｜NH851',mode:'飛機',must:true,note:'已選座位 33F、33G。結束這趟北海道冬日小旅行。'}
+    {time:'09:20–12:30',name:'羽田 → 台北松山｜NH851',mode:'飛機',must:true,note:'已選座位 33F、33G。回程機場接送預約編號 D3972218。結束這趟北海道冬日小旅行。'}
   ]}
 ];
 const STAYS=[
   {date:'12/06',city:'東京・羽田',name:'Keikyu EX Inn Haneda Innovation City',text:'Agoda 預訂｜東京都大田區羽田空港 1-1-4，Haneda Innovation City Zone J 2 樓。天空橋站 HICity 出口步行約 2 分鐘；有大浴場。',tag:'羽田轉機前一晚',mapQuery:'Keikyu EX Inn Haneda Innovation City Tokyo',website:'https://www.keikyu-exinn.co.jp/en/hotel/innovation-city/',websiteLabel:'飯店官網'},
-  {date:'12/07',city:'北海道・美瑛',name:'美瑛 Airbnb',text:'四房、戶外四個車位。詳細地址與鑰匙號碼由房東於入住前提供。',tag:'地址待確認',mapQuery:'美瑛町 北海道',mapLabel:'美瑛地區地圖（非房源位置）',website:'https://www.airbnb.com.tw/rooms/1143092323769210293?src_section=BOOKING_EMAIL_HERO_IMAGE&c=.pi80.pkYm9va2luZy9ndWVzdC9SZXNlcnZhdGlvbkNvbmZpcm1hdGlvblRlbXBsYXRl&euid=357338ac-8d92-9934-fa70-e423351be35f&source_impression_id=p3_1793808698_P3uRyHHVprp8LXkW&scroll_to_review=1761940200028821756&review_page_entrypoint=show_more',websiteLabel:'Airbnb 房源頁面'},
-  {date:'12/08',city:'北海道・小樽',name:'GRIDS PREMIUM HOTEL OTARU',text:'Agoda 預訂｜含早餐（原表推薦散壽司）、有大浴場。停車場先到先停。',tag:'小樽夜景散步',mapQuery:'GRIDS PREMIUM HOTEL OTARU',website:'https://gridshotel.com/otaru/tw/',websiteLabel:'飯店官網'},
+  {date:'12/07',city:'北海道・美瑛',name:'美瑛 Airbnb',text:'四房、戶外四個車位。請從有「客用住房」招牌的路進入。',tag:'入住密碼請見 12/7 行程卡',mapUrl:'https://maps.app.goo.gl/5dJX2hkVMQc5Qcmx9',mapQuery:'美瑛 Airbnb',mapLabel:'Airbnb 精確位置地圖',website:'https://www.airbnb.com.tw/rooms/1143092323769210293?src_section=BOOKING_EMAIL_HERO_IMAGE&c=.pi80.pkYm9va2luZy9ndWVzdC9SZXNlcnZhdGlvbkNvbmZpcm1hdGlvblRlbXBsYXRl&euid=357338ac-8d92-9934-fa70-e423351be35f&source_impression_id=p3_1793808698_P3uRyHHVprp8LXkW&scroll_to_review=1761940200028821756&review_page_entrypoint=show_more',websiteLabel:'Airbnb 房源頁面'},
+  {date:'12/08',city:'北海道・小樽',name:'GRIDS PREMIUM HOTEL OTARU',text:'Agoda 預訂｜含早餐（原表推薦散壽司）、有大浴場。停車場就在飯店旁邊的露天停車格，先到先停。',tag:'小樽夜景散步',mapQuery:'GRIDS PREMIUM HOTEL OTARU',website:'https://gridshotel.com/otaru/tw/',websiteLabel:'飯店官網'},
   {date:'12/09',city:'北海道・洞爺湖',name:'乃の風リゾート',text:'一休預訂｜一泊二食自助餐，頂樓有露天風呂，可看洞爺湖夜景。',tag:'湖畔溫泉夜',mapQuery:'THE LAKE VIEW TOYA 乃の風リゾート',website:'https://en.nonokaze-resort.com/',websiteLabel:'飯店官網'},
   {date:'12/10',city:'北海道・札幌',name:'Cross Hotel Sapporo',text:'一休預訂｜含早餐，札幌車站附近；晚上前往しゃば蔵與大通公園。',tag:'札幌市區',mapQuery:'Cross Hotel Sapporo',website:'https://cross-sapporo.orixhotelsandresorts.com/',websiteLabel:'飯店官網'},
-  {date:'12/11',city:'東京・羽田',name:'Keikyu EX Inn Haneda',text:'一休預訂｜含早餐。天空橋站 A2 出口步行約 3 分鐘；隔天早班機。',tag:'回國前一晚',mapQuery:'Keikyu EX Inn Haneda 5-5-14',website:'https://www.keikyu-exinn.co.jp/hotel/haneda/',websiteLabel:'飯店官網'}
+  {date:'12/11',city:'東京・羽田',name:'Keikyu EX Inn Haneda',text:'一休預訂｜含早餐。天空橋站 A2 出口步行約 3 分鐘；隔天早班機。',tag:'回國前一晚',mapUrl:'https://maps.app.goo.gl/ehWskFNGYKgkQUcR9',mapQuery:'Keikyu EX Inn Haneda 5-5-14',website:'https://www.keikyu-exinn.co.jp/hotel/haneda/',websiteLabel:'飯店官網'}
 ];
 const TASKS = [
   {title:'自駕與證件準備',items:[
@@ -386,16 +386,16 @@ const TASKS = [
     '下載北海道即時路況及天氣查詢網站'
   ]},
   {title:'冬季景點與行程',items:[
-    '確認第一天是否要回美瑛市區用餐還是自己煮',
+    '確認 12/7 Airbnb 自行料理的食材與採買清單',
     '確認美瑛聖誕樹附近可否停車、步行動線，還是只能搭接駁巴士',
     '確認溫泉飯店大浴場使用規定及時間'
   ]},
   {title:'待確認',items:[
-    '取得美瑛 Airbnb 詳細地址及鑰匙資訊',
+    '確認美瑛 Airbnb 入住密碼與入口位置（已取得）',
     '查詢 12/11 JR 快速 Airport 車次與機場報到資訊',
     '確認 12/11 新千歲機場晚餐、伴手禮購物清單',
     '確認羽田機場退稅流程',
-    '桃園機場回程接送計程車',
+    '確認松山機場回程接送（預約編號 D3972218）',
     '確認行動電源攜帶規定'
   ]}
 ];
@@ -439,7 +439,7 @@ function renderTabs(){
   $('day-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let idx=activeDay;if(e.key==='ArrowLeft')idx--;if(e.key==='ArrowRight')idx++;if(e.key==='Home')idx=0;if(e.key==='End')idx=DAYS.length-1;renderDay(idx);$('tab-'+activeDay).focus();});
 }
 function renderStays(){
-  $('stay-grid').innerHTML=STAYS.map(s=>`<article class="stay-card"><div class="stay-top"><span class="stay-icon">${houseSvg}</span><span class="stay-date">${escapeHtml(s.date)} 入住</span></div><p class="stay-city">${escapeHtml(s.city)}</p><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.text)}</p><span class="stay-tiny">${escapeHtml(s.tag)}</span><div class="stay-links"><a class="stay-btn stay-map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.mapQuery)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.name)} ${escapeHtml(s.mapLabel||'Google 地圖')}">📍 ${escapeHtml(s.mapLabel||'Google 地圖')} ↗</a><a class="stay-btn stay-site" href="${escapeHtml(s.website)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.name)} ${escapeHtml(s.websiteLabel)}">⌂ ${escapeHtml(s.websiteLabel)} ↗</a></div></article>`).join('');
+  $('stay-grid').innerHTML=STAYS.map(s=>`<article class="stay-card"><div class="stay-top"><span class="stay-icon">${houseSvg}</span><span class="stay-date">${escapeHtml(s.date)} 入住</span></div><p class="stay-city">${escapeHtml(s.city)}</p><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.text)}</p><span class="stay-tiny">${escapeHtml(s.tag)}</span><div class="stay-links"><a class="stay-btn stay-map" href="${escapeHtml(s.mapUrl||`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapQuery)}`)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.name)} ${escapeHtml(s.mapLabel||'Google 地圖')}">📍 ${escapeHtml(s.mapLabel||'Google 地圖')} ↗</a><a class="stay-btn stay-site" href="${escapeHtml(s.website)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.name)} ${escapeHtml(s.websiteLabel)}">⌂ ${escapeHtml(s.websiteLabel)} ↗</a></div></article>`).join('');
 }
 // 使用待辦文字當作儲存鍵，避免增減項目造成舊勾選錯位。
 const storeKey='hokkaido_2026_winter_todo_v2';
